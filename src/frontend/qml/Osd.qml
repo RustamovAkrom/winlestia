@@ -32,7 +32,12 @@ Window {
     readonly property real sliderHeight: 150
     width: sliderWidth + Appearance.padding.large * 2
     height: sliderHeight + Appearance.padding.large * 2
-    x: Bridge.screenX + Bridge.screenWidth - width - Math.max(0, Bridge.frameThickness)
+    // Keep system OSD away from the dock: right dock -> left OSD, otherwise -> right OSD.
+    readonly property string dockEdge: Bridge.settings.dockEdge ?? "left"
+    readonly property bool onLeft: dockEdge === "right"
+    x: onLeft
+        ? Bridge.screenX + Math.max(0, Bridge.frameThickness)
+        : Bridge.screenX + Bridge.screenWidth - width - Math.max(0, Bridge.frameThickness)
     y: Bridge.screenY + (Bridge.screenHeight - height) / 2
     visible: shown || reveal > 0.01
     function volumeIcon() {
