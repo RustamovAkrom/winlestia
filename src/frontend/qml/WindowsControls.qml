@@ -13,7 +13,7 @@ Item {
     id: root
     property string page: "main"
     signal requestPage(string name)
-    readonly property real subHeight: Math.min(560, Math.max(380, Bridge.screenHeight - 100))
+    readonly property real subHeight: Math.max(320, Math.min(Appearance.px(560), Bridge.screenHeight - Appearance.px(72)))
     // Sous-pages construites en asynchrone une seule fois, peu après la première apparition du panneau.
     property bool warmed: false
     property bool powerOpen: false
@@ -23,6 +23,7 @@ Item {
         dir = page === "main" ? -1 : 1;
         previous = page;
     }
+    implicitWidth: root.width
     implicitHeight: page === "main" ? mainCol.implicitHeight : subHeight
     Behavior on implicitHeight {
         enabled: !Appearance.reducedEffects && root.visible
@@ -162,7 +163,7 @@ Item {
         ColumnLayout {
             id: mainCol
             width: parent.width
-            spacing: Appearance.px(14)
+            spacing: Appearance.px(12)
 
             RowLayout {
                 Layout.fillWidth: true
@@ -239,8 +240,8 @@ Item {
             GridLayout {
                 Layout.fillWidth: true
                 columns: 2
-                columnSpacing: 8
-                rowSpacing: 8
+                columnSpacing: Appearance.px(10)
+                rowSpacing: Appearance.px(10)
                 CcTile {
                     objectName: "tileWifi"
                     Layout.fillWidth: true
