@@ -27,8 +27,8 @@ StyledRect {
     implicitWidth: Appearance.px(36)
     implicitHeight: Appearance.px(36)
     radius: Appearance.rounding.normal
-    color: "transparent"
-    scale: press.pressed ? 0.9 : 1
+    color: hover.hovered ? Colours.palette.m3surfaceContainerHigh : "transparent"
+    scale: press.pressed ? 0.92 : hover.hovered ? 1.04 : 1
     Behavior on scale {
         enabled: !Appearance.reducedEffects
         Anim {
@@ -49,10 +49,10 @@ StyledRect {
     Image {
         id: glyph
         anchors.centerIn: parent
-        width: Appearance.px(22)
-        height: Appearance.px(22)
-        sourceSize.width: Math.ceil(22 * Screen.devicePixelRatio)
-        sourceSize.height: Math.ceil(22 * Screen.devicePixelRatio)
+        width: Appearance.px(24)
+        height: Appearance.px(24)
+        sourceSize.width: Math.ceil(24 * Screen.devicePixelRatio)
+        sourceSize.height: Math.ceil(24 * Screen.devicePixelRatio)
         source: root.file !== "" ? Bridge.localUrl(root.file) : ""
         asynchronous: true
         fillMode: Image.PreserveAspectFit
