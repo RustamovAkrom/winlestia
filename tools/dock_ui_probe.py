@@ -59,6 +59,8 @@ def wrapped(engine, url):
             report['dockFlexibleSpacerPresent'] = dock.findChild(QObject, 'dockFlexibleSpacer') is not None
             report['desktopIndicatorSurfacePresent'] = dock.findChild(QObject, 'desktopIndicatorSurface') is not None
             report['dockClockPresent'] = dock.findChild(QObject, 'dockClock') is not None
+            report['dockTraySurfacePresent'] = dock.findChild(QObject, 'dockTraySurface') is not None
+            report['dockPeripheralSurfacePresent'] = dock.findChild(QObject, 'dockPeripheralSurface') is not None
 
             # Exercise the real QML reorder-commit path without synthetic mouse input.
             # Qt's offscreen platform does not reliably deliver a held-button drag sequence.
