@@ -1431,5 +1431,9 @@
  "Gauche": "Слева",
  "Haut": "Сверху",
  "Droite": "Справа",
- "Bas": "Снизу"
+ "Bas": "Снизу",
+ "Système et réseaux": "Система и сети",
+ "Sortie audio et volume": "Аудиовыход и громкость",
+ "Luminosité et affichage": "Яркость и дисплей",
+ "Микрофон": "Микрофон"
 }
