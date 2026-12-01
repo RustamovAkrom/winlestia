@@ -14,7 +14,7 @@ report_file = root / 'build' / 'dock-ui-report.json'
 EXPECTED = {
     'rootLoaded': 'the QML root object must load',
     'dockCentered': 'the dock must be horizontally centered on the screen',
-    'dragEnqueuesReorder': 'dragging a dock app must enqueue a dockApp/reorder command',
+    'reorderCommitEnqueuesCommand': 'committing a dock reorder must enqueue a dockApp/reorder command',
     'backgroundTab': 'the context menu must keep the background tab flag',
     'powerAwaitsConfirmation': 'the power menu must wait for confirmation (powerChoice empty)',
     'sliderStaleGuard': 'a stale volume update must not override the value just set by the user',
