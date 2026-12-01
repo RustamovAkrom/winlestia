@@ -49,9 +49,12 @@ Item {
     Accessible.name: qsTr("Batterie des périphériques")
 
     StyledRect {
+        objectName: "dockPeripheralSurface"
         anchors.fill: parent
         radius: Appearance.rounding.full
-        color: Qt.alpha(Colours.palette.m3secondaryContainer, 1)
+        color: Colours.palette.m3secondaryContainer
+        border.width: 1
+        border.color: Colours.palette.m3outlineVariant
     }
 
     Row {
