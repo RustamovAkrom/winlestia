@@ -759,32 +759,36 @@ Window {
                 }
                 PeripheralBatteryPill { vertical: dock.vertical }
                 DockTray {}
-                Column {
+                Item {
                     id: dockClock
                     objectName: "dockClock"
                     Layout.leftMargin: Appearance.padding.smaller
                     Layout.rightMargin: Appearance.padding.smaller
-                    spacing: Appearance.px(2)
+                    implicitWidth: clockText.implicitWidth + Appearance.px(14)
+                    implicitHeight: clockColumn.implicitHeight + Appearance.px(8)
                     Rectangle {
                         anchors.fill: parent
-                        anchors.margins: -Appearance.px(7)
                         radius: Appearance.rounding.full
-                        color: Colours.palette.m3surfaceContainer
-                        border.width: 1
-                        border.color: Colours.palette.m3outlineVariant
-                        z: -1
+                        color: Colours.surfaceColor
+                        border.width: 0
                     }
-                    StyledText {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: Time.format("hh:mm")
-                        font.pointSize: Appearance.font.size.medium
-                        color: Colours.palette.m3tertiary
-                    }
-                    StyledText {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: Time.format("dd MMM")
-                        font.pointSize: Appearance.font.size.small
-                        color: Colours.palette.m3onSurfaceVariant
+                    Column {
+                        id: clockColumn
+                        anchors.centerIn: parent
+                        spacing: Appearance.px(2)
+                        StyledText {
+                            id: clockText
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: Time.format("hh:mm")
+                            font.pointSize: Appearance.font.size.medium
+                            color: Colours.palette.m3tertiary
+                        }
+                        StyledText {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: Time.format("dd MMM")
+                            font.pointSize: Appearance.font.size.small
+                            color: Colours.palette.m3onSurfaceVariant
+                        }
                     }
                 }
             }
