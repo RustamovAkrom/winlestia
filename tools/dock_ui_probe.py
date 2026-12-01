@@ -24,6 +24,7 @@ def wrapped(engine, url):
             {
                 'state': {
                     'settings': {
+                        'dockEdge': 'bottom',
                         'screenFrame': True,
                         'frameThickness': 16,
                         'topActivationMargin': 50,
