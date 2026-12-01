@@ -598,7 +598,7 @@ Window {
         }
         WindowsControls {
             id: controls
-            width: window.px(410)
+            width: parent.width
             visible: window.pageMode === "controls"
             page: window.controlsPage
             onRequestPage: name => window.controlsPage = name
