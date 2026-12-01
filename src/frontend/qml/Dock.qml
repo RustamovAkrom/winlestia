@@ -463,7 +463,6 @@ Window {
                     implicitWidth: dock.vertical ? dock.sz(48) : Math.max(dock.sz(96), Math.min(appsRow.width, dock.sz(360)))
                     implicitHeight: dock.vertical ? appsRow.height : dock.sz(48)
                     Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
-                    Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
                     flickableDirection: dock.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
                     leftMargin: 0
                     topMargin: dock.vertical && dock.pinned ? Math.max(0, (height - appsRow.height) / 2) : 0
