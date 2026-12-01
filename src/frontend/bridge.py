@@ -464,12 +464,12 @@ class Bridge(
 
     # Visibilité des surfaces : un dock ou un rail masqué n'est ni sondé, ni affiché, et ne garde aucun masque de
     # saisie.
-    # Barre fixe pleine largeur (dockAutoHide désactivé) : le dock ne se masque jamais et réserve le bord bas.
+    # Le mode fixed réserve le bord choisi ; smart/hide utilisent la révélation au bord.
     dockStatic = Property(
         bool,
         lambda s: bool(s._state.get('settings', {}).get('dockVisible', True))
         and bool(s._state.get('taskbarEnabled', s.args.preview))
-        and not bool(s._state.get('settings', {}).get('dockAutoHide', True)),
+        and s._state.get('settings', {}).get('dockVisibilityMode', 'fixed') == 'fixed',
         notify=changed,
     )
     dockVisible = Property(bool, lambda s: bool(s._state.get('settings', {}).get('dockVisible', True)), notify=changed)
