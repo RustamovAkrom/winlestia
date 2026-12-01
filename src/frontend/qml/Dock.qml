@@ -367,6 +367,8 @@ Window {
                     objectName: "dockRecycle"
                     visible: dock.launcherShown("recycle")
                     icon: "delete"
+                    implicitWidth: dock.sz(48)
+                    implicitHeight: dock.sz(48)
                     type: IconButton.Text
                     onClicked: Bridge.action("emptyRecycleBin", {})
                 }
@@ -374,6 +376,8 @@ Window {
                     objectName: "dockFiles"
                     visible: dock.launcherShown("files")
                     icon: "folder"
+                    implicitWidth: dock.sz(48)
+                    implicitHeight: dock.sz(48)
                     type: IconButton.Text
                     Accessible.name: qsTr("Files")
                     onClicked: Bridge.action("openFiles", {})
@@ -382,6 +386,8 @@ Window {
                     objectName: "dockSearch"
                     visible: dock.launcherShown("search")
                     icon: "search"
+                    implicitWidth: dock.sz(48)
+                    implicitHeight: dock.sz(48)
                     type: IconButton.Text
                     onClicked: Bridge.action("palette", {})
                 }
@@ -655,8 +661,8 @@ Window {
                     id: drawerToggle
                     objectName: "dockDrawer"
                     visible: dock.layoutLists.drawer.length > 0
-                    implicitWidth: dock.sz(40)
-                    implicitHeight: dock.sz(40)
+                    implicitWidth: dock.sz(48)
+                    implicitHeight: dock.sz(48)
                     Layout.alignment: Qt.AlignHCenter
                     icon: dock.vertical ? (drawer.open ? "expand_less" : "expand_more") : (drawer.open ? "chevron_right" : "chevron_left")
                     type: IconButton.Text
