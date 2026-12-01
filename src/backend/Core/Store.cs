@@ -274,7 +274,8 @@ public static class Store
     }
     // Schéma 2 : le dock et le masquage de la barre Windows deviennent indépendants.
     // Schéma 3 : les raccourcis système quittent la barre d'applications et rejoignent le tiroir.
-    public const int SettingsSchemaCurrent = 3;
+    // Schéma 4 : le dock utilise fixed/smart/hide et devient fixe par défaut.
+    public const int SettingsSchemaCurrent = 4;
     public static void MigrateSettings(Preferences p)
     {
         if (p.SettingsSchema < 2)
@@ -294,6 +295,12 @@ public static class Store
                 p.DockDrawer = DockItems.DefaultDrawer.ToList();
             }
             p.SettingsSchema = 3;
+        }
+        if (p.SettingsSchema < 4)
+        {
+            p.DockVisibilityMode = "fixed";
+            p.DockAutoHide = false;
+            p.SettingsSchema = 4;
         }
     }
     public static void LoadCatalogue()
