@@ -204,7 +204,7 @@ Window {
     function sz(value) {
         return Math.max(1, Math.round(Appearance.px(value) * dockScale));
     }
-    height: vertical ? (pinned ? Bridge.screenHeight : Math.min(Bridge.screenHeight - 24, wantedLength)) : sz(pinned ? 48 : 68)
+    height: vertical ? Bridge.screenHeight - (pinned ? 0 : 2 * Math.max(0, Config.border.thickness)) : sz(pinned ? 48 : 68)
     onHeightChanged: {
         Bridge.updateSurfaces();
         reportBar();
@@ -217,7 +217,7 @@ Window {
     onYChanged: Bridge.updateSurfaces()
     x: vertical ? Bridge.screenX + (edge === "right" ? Bridge.screenWidth - width - (pinned ? 0 : Math.max(0, Config.border.thickness)) : (pinned ? 0 : Math.max(0, Config.border.thickness)))
         : Bridge.screenX + (Bridge.screenWidth - width) / 2
-    y: vertical ? Bridge.screenY + (Bridge.screenHeight - height) / 2
+    y: vertical ? Bridge.screenY + (pinned ? 0 : Math.max(0, Config.border.thickness))
         : edge === "top" ? Bridge.screenY + (pinned ? 0 : Bridge.screenFullscreen ? 12 : Math.max(0, Config.border.thickness))
         : Bridge.screenY + Bridge.screenHeight - height - (pinned ? 0 : Bridge.screenFullscreen ? 12 : Math.max(0, Config.border.thickness))
     visible: (Bridge.settings.dockVisible ?? Bridge.taskbarEnabled) && shownCore && ((!Bridge.screenFullscreen && !Bridge.dockQuiet) || Bridge.dockPeek)
