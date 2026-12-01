@@ -160,7 +160,7 @@ ColumnLayout {
             preview: Component {
                 SystemPreview {
                     kind: "dockMode"
-                    value: visibility.current
+                    value: visibility.current !== "fixed"
                 }
             }
             below: true
