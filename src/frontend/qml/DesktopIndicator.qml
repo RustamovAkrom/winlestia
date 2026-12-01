@@ -61,13 +61,13 @@ Item {
     }
     Grid {
         id: pills
-        columns: root.vertical ? 1 : 0
-        rows: root.vertical ? 0 : 1
+        columns: root.vertical ? 1 : Math.max(1, root.count)
+        rows: root.vertical ? Math.max(1, root.count) : 1
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
         anchors.left: root.vertical ? undefined : parent.left
         anchors.horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
         anchors.top: root.vertical ? parent.top : undefined
-        spacing: 0
+        spacing: Appearance.px(2)
         Repeater {
             model: root.count
             delegate: Item {
