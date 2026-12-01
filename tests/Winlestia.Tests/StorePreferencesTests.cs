@@ -60,6 +60,22 @@ public class StorePreferencesTests
     }
 
     [Fact]
+    public void DockDefaultsToBottomButPreservesExplicitValidEdge()
+    {
+        var defaults = new Preferences();
+        defaults.Normalize();
+        Assert.Equal("bottom", defaults.DockEdge);
+
+        var left = new Preferences { DockEdge = "left" };
+        left.Normalize();
+        Assert.Equal("left", left.DockEdge);
+
+        var invalid = new Preferences { DockEdge = "diagonal" };
+        invalid.Normalize();
+        Assert.Equal("bottom", invalid.DockEdge);
+    }
+
+    [Fact]
     public void NormalizeResetsUnknownThemeHomeScopeAndDictationKey()
     {
         var p = new Preferences { Theme = "inexistant", HomeScope = "autre", DictationKey = 999 };
