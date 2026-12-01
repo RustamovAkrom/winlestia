@@ -60,7 +60,7 @@ public class StorePreferencesTests
     }
 
     [Fact]
-    public void DockDefaultsToBottomButPreservesExplicitValidEdge()
+    public void DockAllowsOnlyLeftRightAndBottomEdges()
     {
         var defaults = new Preferences();
         defaults.Normalize();
@@ -70,9 +70,13 @@ public class StorePreferencesTests
         left.Normalize();
         Assert.Equal("left", left.DockEdge);
 
+        var top = new Preferences { DockEdge = "top" };
+        top.Normalize();
+        Assert.Equal("bottom", top.DockEdge);
+
         var invalid = new Preferences { DockEdge = "diagonal" };
         invalid.Normalize();
-        Assert.Equal("left", invalid.DockEdge);
+        Assert.Equal("bottom", invalid.DockEdge);
     }
 
     [Fact]
