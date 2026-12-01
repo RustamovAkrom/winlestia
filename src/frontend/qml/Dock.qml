@@ -464,7 +464,9 @@ Window {
                     implicitHeight: dock.vertical ? appsRow.height : dock.sz(48)
                     Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
                     flickableDirection: dock.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
-                    leftMargin: 0
+                    // Keep pinned app icons visually centered when the viewport has spare room;
+                    // overflow still scrolls normally when the list is wider than the viewport.
+                    leftMargin: !dock.vertical && dock.pinned ? Math.max(0, (width - appsRow.width) / 2) : 0
                     topMargin: dock.vertical && dock.pinned ? Math.max(0, (height - appsRow.height) / 2) : 0
                     contentWidth: dock.vertical ? width : appsRow.width
                     contentHeight: dock.vertical ? appsRow.height : height
@@ -710,8 +712,9 @@ Window {
                         }
                     }
                 }
-                // Flexible spacer follows Caelestia's bar grouping: launch/workspace items above, system controls below.
-                // It only consumes height in side-bar mode; the existing bottom layout is unchanged.
+                // Flexible spacer follows Caelestia's grouping: launch/workspace items stay before
+                // the system controls. It expands only on vertical rails, preserving the compact
+                // content-sized geometry of the horizontal taskbar.
                 Item {
                     objectName: "dockFlexibleSpacer"
                     Layout.fillHeight: dock.vertical
@@ -725,7 +728,7 @@ Window {
                     visible: dock.layoutLists.drawer.length > 0
                     implicitWidth: dock.sz(48)
                     implicitHeight: dock.sz(48)
-                    Layout.alignment: Qt.AlignHCenter
+                    Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
                     icon: dock.vertical ? (drawer.open ? "expand_less" : "expand_more") : (drawer.open ? "chevron_right" : "chevron_left")
                     type: IconButton.Text
                     Accessible.name: drawer.open ? qsTr("Ranger") : qsTr("Afficher plus")
