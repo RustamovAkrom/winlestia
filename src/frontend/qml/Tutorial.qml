@@ -133,7 +133,8 @@ Window {
             id: "dock",
             icon: "dock_to_bottom",
             title: qsTr("Le dock"),
-            body: qsTr("La barre d’applications est placée sur le bord choisi dans Paramètres > Docks et panneaux. Elle se masque automatiquement : amenez le pointeur vers ce bord, ou appuyez sur la touche Windows."),
+            body: qsTr("La barre d’applications est placée sur le bord choisi dans Paramètres > Docks et panneaux. "
+                + "Elle se masque automatiquement : amenez le pointeur vers ce bord, ou appuyez sur la touche Windows."),
             combos: ["Win"],
             target: "dock",
             needs: "dock",
