@@ -84,7 +84,9 @@ public sealed class Preferences
     public int DockScale { get; set; } = 100;
     // true = dock flottant centré qui se masque seul (comportement historique) ; false = barre fixe pleine largeur qui réserve
     // sa place. Absent d'un ancien fichier -> true. La barre Windows reste masquée dans les deux cas (ReplaceTaskbar).
-    public bool DockAutoHide { get; set; } = true;
+    public bool DockAutoHide { get; set; } = false;
+    // fixed = always visible; smart = visible on startup then hides after leaving; hide = starts hidden and reveals at the edge.
+    public string DockVisibilityMode { get; set; } = "fixed";
     public bool SocialRailVisible { get; set; } = true;
     // Win+Alt+S : ouvre la page de réglages
     public ShortcutPreferences SettingsShortcut { get; set; } = new() { Modifiers = 9, Key = 0x53 };
@@ -194,6 +196,8 @@ public sealed class Preferences
         BookmarksIconSize = Math.Clamp(BookmarksIconSize, 32, 72);
         DockScale = Math.Clamp(DockScale, 75, 150);
         DockEdge = DockEdge is "left" or "right" or "bottom" ? DockEdge : "bottom";
+        DockVisibilityMode = DockVisibilityMode is "fixed" or "smart" or "hide" ? DockVisibilityMode : "fixed";
+        DockAutoHide = DockVisibilityMode != "fixed";
         PillEdge = PillEdge is "top" or "right" or "bottom" or "left" ? PillEdge : "right";
         PillPos = double.IsFinite(PillPos) ? Math.Clamp(PillPos, 0, 1) : 1;
         GlassOpacity = double.IsFinite(GlassOpacity) ? Math.Clamp(GlassOpacity, .02, .95) : .95;
