@@ -174,7 +174,7 @@ if (-not (Test-Path $buildPython)) {
     New-Item -ItemType Directory -Force -Path (Split-Path $pythonBuildEnv -Parent) | Out-Null
     python -m venv $pythonBuildEnv
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $buildPython)) {
-        throw 'Impossible de créer l’environnement Python de build.'
+        throw 'Unable to create the Python build environment.'
     }
 }
 & $buildPython -m pip install --disable-pip-version-check --no-deps --require-hashes -r (Join-Path $root 'src\frontend\requirements-build.lock.txt')
