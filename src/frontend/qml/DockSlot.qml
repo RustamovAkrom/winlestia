@@ -10,6 +10,9 @@ IconButton {
     id: slot
 
     required property string itemId
+    property real buttonSize: Appearance.px(48)
+    implicitWidth: buttonSize
+    implicitHeight: buttonSize
 
     // Un menu du dock (running, power) doit s'ouvrir ancré sur ce bouton.
     signal menuRequested(string name)
