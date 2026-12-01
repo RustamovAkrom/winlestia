@@ -36,14 +36,16 @@ def test_accept_clears_noactivate_and_activates():
     window.requestActivate.assert_called_once()
 
 
-def test_release_restores_and_pushes_to_bottom():
+def test_release_restores_and_stacks_above_desktop():
     layer, window = make(style=dl.WS_EX_TOOLWINDOW)
+    layer._bottom_target = MagicMock(return_value=0x1234)
     layer.acceptFocus(window, False)
     assert layer.user.SetWindowLongPtrW.call_args[0][2] & dl.WS_EX_NOACTIVATE
     layer.user.SetForegroundWindow.assert_not_called()
     window.setFlag.assert_called_once_with(dl.Qt.WindowDoesNotAcceptFocus, True)
     last = layer.user.SetWindowPos.call_args[0]
-    assert last[1].value == dl.HWND_BOTTOM
+    assert last[1].value == 0x1234
+    layer._bottom_target.assert_called_once_with()
 
 
 def test_unchanged_style_skips_write():
