@@ -294,6 +294,19 @@ Window {
         }
     }
     // Boîte de rognage fixe (jamais translatée) = bornes du contour du dock ; seul le contenu à l'intérieur glisse.
+    // Surface unifiée de la barre : le dock ne doit pas être une simple colonne d’icônes transparente.
+    // Le même matériau est utilisé sur les trois bords ; la géométrie reste propre à chaque orientation.
+    Rectangle {
+        objectName: "dockSurface"
+        anchors.fill: parent
+        anchors.margins: dock.vertical ? Appearance.px(3) : 0
+        radius: Appearance.rounding.full
+        color: Qt.alpha(Colours.palette.m3surfaceContainer, Bridge.glassEnabled ? 0.94 : 1)
+        border.width: 1
+        border.color: Colours.palette.m3outlineVariant
+        antialiasing: true
+        z: -1
+    }
     Item {
         objectName: "dockClip"
         anchors.fill: parent
@@ -625,6 +638,15 @@ Window {
                             }
                         }
                     }
+                }
+                // Flexible spacer follows Caelestia's bar grouping: launch/workspace items above, system controls below.
+                // It only consumes height in side-bar mode; the existing bottom layout is unchanged.
+                Item {
+                    objectName: "dockFlexibleSpacer"
+                    Layout.fillHeight: dock.vertical
+                    Layout.fillWidth: false
+                    implicitWidth: 0
+                    implicitHeight: 0
                 }
                 IconButton {
                     id: drawerToggle
