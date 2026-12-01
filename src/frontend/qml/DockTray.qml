@@ -14,8 +14,8 @@ Item {
 
     readonly property bool vertical: ["left", "right"].includes(Bridge.settings?.dockEdge ?? "left")
     readonly property int maxVisible: 6
-    readonly property int cell: Appearance.px(38)
-    readonly property int chevronWidth: Appearance.px(26)
+    readonly property int cell: Appearance.px(42)
+    readonly property int chevronWidth: Appearance.px(32)
     readonly property var all: (Bridge.settings?.standardTray ?? false) ? Array.from(Bridge.trayIcons ?? []) : []
     readonly property var primary: all.filter(i => !i.hidden).slice(0, maxVisible)
     readonly property var overflow: all.filter(i => i.hidden || root.primary.indexOf(i) < 0)
@@ -29,9 +29,9 @@ Item {
         }
     }
     Layout.preferredWidth: vertical ? cell : w
-    Layout.preferredHeight: vertical ? w : Appearance.px(40)
+    Layout.preferredHeight: vertical ? w : Appearance.px(44)
     implicitWidth: vertical ? cell : w
-    implicitHeight: vertical ? w : Appearance.px(40)
+    implicitHeight: vertical ? w : Appearance.px(44)
     visible: w > 0.5
     clip: true
 
@@ -88,10 +88,10 @@ Item {
         anchors.top: root.vertical ? parent.top : undefined
         anchors.horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
-        width: root.vertical ? Appearance.px(36) : root.primary.length * root.cell
-        height: root.vertical ? root.primary.length * root.cell : Appearance.px(36)
+        width: root.vertical ? Appearance.px(40) : root.primary.length * root.cell
+        height: root.vertical ? root.primary.length * root.cell : Appearance.px(40)
         orientation: root.vertical ? ListView.Vertical : ListView.Horizontal
-        spacing: root.cell - Appearance.px(36)
+        spacing: root.cell - Appearance.px(40)
         interactive: false
         model: trayModel
         add: Transition {
@@ -150,8 +150,8 @@ Item {
         anchors.bottom: root.vertical ? parent.bottom : undefined
         anchors.horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
-        implicitWidth: root.vertical ? Appearance.px(36) : root.chevronWidth
-        implicitHeight: root.vertical ? root.chevronWidth : Appearance.px(36)
+        implicitWidth: root.vertical ? Appearance.px(40) : root.chevronWidth
+        implicitHeight: root.vertical ? root.chevronWidth : Appearance.px(40)
         icon: root.vertical ? "expand_more" : "expand_less"
         type: IconButton.Text
         rotation: overflowPopup.visible ? 180 : 0
