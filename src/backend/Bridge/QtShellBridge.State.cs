@@ -113,6 +113,7 @@ internal sealed partial class QtShellBridge
                 dockScale = Store.State.DockScale,
                 dockEdge = Store.State.DockEdge,
                 dockAutoHide = Store.State.DockAutoHide,
+                dockVisibilityMode = Store.State.DockVisibilityMode,
                 socialRailVisible = Store.State.SocialRailVisible,
                 clipboardImages = Store.State.ClipboardImages,
                 clipboardLimit = Store.State.ClipboardLimit,
