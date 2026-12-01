@@ -55,6 +55,8 @@ def wrapped(engine, url):
         def nextcheck():
             dock = b.dock
             report['dockCentered'] = abs(dock.x() - (b.screenX + (b.screenWidth - dock.width()) / 2)) <= 1
+            report['dockSurfacePresent'] = dock.findChild(QObject, 'dockSurface') is not None
+            report['dockFlexibleSpacerPresent'] = dock.findChild(QObject, 'dockFlexibleSpacer') is not None
 
             # Exercise the real QML reorder-commit path without synthetic mouse input.
             # Qt's offscreen platform does not reliably deliver a held-button drag sequence.
