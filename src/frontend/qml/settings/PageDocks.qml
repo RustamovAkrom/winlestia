@@ -71,7 +71,7 @@ ColumnLayout {
 
         SettingsRow {
             rowId: "bookmarksRail"
-            hint: (Bridge.settings.dockEdge ?? "left") === "left"
+            hint: (Bridge.settings.dockEdge ?? "bottom") === "left"
                 ? qsTr("Le rail des favoris est masqué pour éviter le chevauchement avec le dock gauche.") : ""
             preview: Component {
                 SystemPreview {
@@ -96,7 +96,7 @@ ColumnLayout {
 
         SettingsRow {
             rowId: "socialRail"
-            hint: (Bridge.settings.dockEdge ?? "left") === "right"
+            hint: (Bridge.settings.dockEdge ?? "bottom") === "right"
                 ? qsTr("Le rail latéral est désactivé sur la droite car le dock occupe ce bord ; ses commandes restent dans le tiroir du dock.") : ""
             preview: Component {
                 SystemPreview {
@@ -129,7 +129,7 @@ ColumnLayout {
             preview: Component {
                 SystemPreview {
                     kind: "dockEdge"
-                    value: Bridge.settings.dockEdge ?? "left"
+                    value: Bridge.settings.dockEdge ?? "bottom"
                 }
             }
             below: true
@@ -150,7 +150,7 @@ ColumnLayout {
                         { label: qsTr("Droite"), value: "right" },
                         { label: qsTr("Bas"), value: "bottom" }
                     ]
-                    current: Bridge.settings.dockEdge ?? "left"
+                    current: Bridge.settings.dockEdge ?? "bottom"
                     onChosen: value => Bridge.action("preference", { key: "dockEdge", value: value })
                 }
             }
