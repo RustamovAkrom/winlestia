@@ -1431,5 +1431,9 @@
  "Gauche": "Left",
  "Haut": "Top",
  "Droite": "Right",
- "Bas": "Bottom"
+ "Bas": "Bottom",
+ "Système et réseaux": "System and networks",
+ "Sortie audio et volume": "Audio output and volume",
+ "Luminosité et affichage": "Brightness and display",
+ "Микрофон": "Microphone"
 }
