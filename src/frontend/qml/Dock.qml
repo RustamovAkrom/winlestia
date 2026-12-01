@@ -195,7 +195,7 @@ Window {
     readonly property real wantedLength: Math.max(
         customWidth > 0 ? Math.max(Appearance.px(560), customWidth) : Appearance.px(560),
         (vertical ? dockRow.implicitHeight : dockRow.implicitWidth) + sideMargins)
-    width: vertical ? sz(pinned ? 48 : 68)
+    width: vertical ? sz(pinned ? 64 : 84)
         : pinned ? Bridge.screenWidth : Math.min(Bridge.screenWidth - 24, wantedLength)
     Behavior on width {
         enabled: dock.visible && !Appearance.reducedEffects && !dock.pinned
@@ -210,7 +210,7 @@ Window {
     function sz(value) {
         return Math.max(1, Math.round(Appearance.px(value) * dockScale));
     }
-    height: vertical ? Bridge.screenHeight - (pinned ? 0 : 2 * Math.max(0, Config.border.thickness)) : sz(pinned ? 48 : 68)
+    height: vertical ? Bridge.screenHeight - (pinned ? 0 : 2 * Math.max(0, Config.border.thickness)) : sz(pinned ? 64 : 84)
     onHeightChanged: {
         Bridge.updateSurfaces();
         reportBar();
@@ -299,9 +299,9 @@ Window {
     Rectangle {
         objectName: "dockSurface"
         anchors.fill: parent
-        anchors.margins: dock.vertical ? Appearance.px(3) : 0
+        anchors.margins: dock.vertical ? Appearance.px(5) : Appearance.px(3)
         radius: Appearance.rounding.full
-        color: Qt.alpha(Colours.palette.m3surfaceContainer, Bridge.glassEnabled ? 0.94 : 1)
+        color: Qt.alpha(Colours.palette.m3surfaceContainer, Bridge.glassEnabled ? 0.97 : 1)
         border.width: 1
         border.color: Colours.palette.m3outlineVariant
         antialiasing: true
@@ -333,8 +333,8 @@ Window {
                 Item {
                     objectName: "dockStart"
                     visible: dock.launcherShown("start")
-                    implicitWidth: dock.sz(40)
-                    implicitHeight: dock.sz(40)
+                    implicitWidth: dock.sz(48)
+                    implicitHeight: dock.sz(48)
                     StateLayer {
                         radius: Appearance.rounding.large
                         function onClicked() {
@@ -353,8 +353,8 @@ Window {
                         Repeater {
                             model: 4
                             Rectangle {
-                                width: dock.sz(8)
-                                height: dock.sz(8)
+                                width: dock.sz(9)
+                                height: dock.sz(9)
                                 color: Colours.palette.m3primary
                                 radius: Appearance.rounding.tiny / 8
                             }
