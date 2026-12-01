@@ -23,6 +23,7 @@ def build(folder: Path, target: Path | None = None) -> Path:
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_STORED) as z:
         for path in files:
             info = zipfile.ZipInfo(path.relative_to(folder).as_posix(), FIXED_DATE)
+            info.create_system = 3  # Explicit Unix metadata; ZipInfo otherwise varies by host OS.
             info.compress_type = zipfile.ZIP_STORED
             info.external_attr = 0o644 << 16
             z.writestr(info, path.read_bytes())
