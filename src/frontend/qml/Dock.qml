@@ -424,8 +424,8 @@ Window {
                     }
                     Item {
                         id: appsRow
-                        width: dock.vertical ? dock.sz(44) : dock.dockItems.length * dock.sz(46) + (dock.pinnedCount > 0 ? dock.sz(14) : 0)
-                        height: dock.vertical ? dock.dockItems.length * dock.sz(46) + (dock.pinnedCount > 0 ? dock.sz(14) : 0) : dock.sz(44)
+                        width: dock.vertical ? dock.sz(44) : dock.dockItems.length * dock.sz(50) + (dock.pinnedCount > 0 ? dock.sz(14) : 0)
+                        height: dock.vertical ? dock.dockItems.length * dock.sz(50) + (dock.pinnedCount > 0 ? dock.sz(14) : 0) : dock.sz(44)
                         Repeater {
                             model: dock.dockItems
                             StyledRect {
@@ -433,10 +433,10 @@ Window {
                                 required property var modelData
                                 required property int index
                                 objectName: "dock-app-" + modelData.id
-                                width: dock.sz(42)
-                                height: dock.sz(42)
+                                width: dock.sz(46)
+                                height: dock.sz(46)
                                 radius: Appearance.rounding.normal
-                                x: dock.vertical ? 0 : dock.visualIndex(index) * dock.sz(46) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0)
+                                x: dock.vertical ? 0 : dock.visualIndex(index) * dock.sz(50) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0)
                                 y: dock.vertical ? dock.visualIndex(index) * dock.sz(46) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0) : 0
                                 z: dock.dragId === modelData.id ? 10 : 0
                                 Behavior on x {
@@ -446,10 +446,10 @@ Window {
                                     }
                                 }
                                 transform: Translate {
-                                    x: dock.vertical ? 0 : dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(46) : 0
+                                    x: dock.vertical ? 0 : dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(50) : 0
                                     y: dock.vertical && dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(46) : 0
                                 }
-                                color: modelData.active ? Colours.palette.m3secondaryContainer : "transparent"
+                                color: modelData.active ? Colours.palette.m3secondaryContainer : previewHover.hovered ? Colours.palette.m3surfaceContainerHigh : "transparent"
                                 StateLayer {
                                     function onClicked() {
                                         dock.previewClose();
@@ -522,7 +522,7 @@ Window {
                                         if (moving) {
                                             dock.dragDelta = delta;
                                             dock.dropIndex = Math.max(0, Math.min(dock.pinnedCount - 1,
-                                                dock.dragIndex + Math.round(delta / dock.sz(46))));
+                                                dock.dragIndex + Math.round(delta / dock.sz(50))));
                                         }
                                     }
                                     function finish() {
@@ -564,10 +564,10 @@ Window {
                                 }
                                 Image {
                                     anchors.centerIn: parent
-                                    width: dock.sz(28)
-                                    height: dock.sz(28)
-                                    sourceSize.width: Math.ceil(28 * dock.dockScale * Screen.devicePixelRatio)
-                                    sourceSize.height: Math.ceil(28 * dock.dockScale * Screen.devicePixelRatio)
+                                    width: dock.sz(32)
+                                    height: dock.sz(32)
+                                    sourceSize.width: Math.ceil(32 * dock.dockScale * Screen.devicePixelRatio)
+                                    sourceSize.height: Math.ceil(32 * dock.dockScale * Screen.devicePixelRatio)
                                     fillMode: Image.PreserveAspectFit
                                     asynchronous: true
                                     source: Bridge.iconUrl(app.modelData.id, Bridge.iconRevision)
@@ -687,12 +687,25 @@ Window {
                 PeripheralBatteryPill { vertical: dock.vertical }
                 DockTray {}
                 Column {
+                    id: dockClock
+                    objectName: "dockClock"
                     Layout.leftMargin: Appearance.padding.smaller
                     Layout.rightMargin: Appearance.padding.smaller
+                    spacing: Appearance.px(2)
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.margins: -Appearance.px(7)
+                        radius: Appearance.rounding.full
+                        color: Colours.palette.m3surfaceContainer
+                        border.width: 1
+                        border.color: Colours.palette.m3outlineVariant
+                        z: -1
+                    }
                     StyledText {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Time.format("hh:mm")
-                        font.pointSize: Appearance.font.size.small
+                        font.pointSize: Appearance.font.size.medium
+                        color: Colours.palette.m3tertiary
                     }
                     StyledText {
                         anchors.horizontalCenter: parent.horizontalCenter
