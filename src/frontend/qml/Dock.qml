@@ -298,51 +298,59 @@ Window {
     // Boîte de rognage fixe (jamais translatée) = bornes du contour du dock ; seul le contenu à l'intérieur glisse.
     // Surface unifiée de la barre : le dock ne doit pas être une simple colonne d’icônes transparente.
     // Le même matériau est utilisé sur les trois bords ; la géométrie reste propre à chaque orientation.
-    // Single edge-connected surface: the screen-facing edge stays square and only
-    // the exposed inner corners are rounded, matching the Caelestia frame silhouette.
+    // One opaque surface attached to the screen edge. Only the two exposed corners
+    // are rounded; this avoids the detached capsule / bright outline effect.
     Shape {
         objectName: "dockSurface"
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
+            visible: dock.edge === "left"
             strokeWidth: 0
             fillColor: Colours.surfaceColor
-            startX: dock.edge === "right" ? dock.sz(22) : dock.edge === "bottom" ? dock.sz(22) : 0
-            startY: dock.edge === "top" ? dock.sz(22) : 0
-            PathLine {
-                x: dock.edge === "left" || dock.edge === "right" ? dock.width - (dock.edge === "right" ? 0 : dock.sz(22)) : dock.width - dock.sz(22)
-                y: dock.edge === "top" ? 0 : dock.edge === "bottom" ? 0 : 0
-            }
-            PathArc {
-                x: dock.edge === "left" ? dock.width : dock.edge === "right" ? dock.sz(22) : dock.width
-                y: dock.edge === "bottom" ? dock.sz(22) : dock.edge === "top" ? dock.height : dock.sz(22)
-                radiusX: dock.sz(22)
-                radiusY: dock.sz(22)
-                direction: PathArc.Clockwise
-            }
-            PathLine {
-                x: dock.edge === "right" ? dock.width : dock.width
-                y: dock.edge === "top" || dock.edge === "bottom" ? dock.height : dock.height - dock.sz(22)
-            }
-            PathArc {
-                x: dock.edge === "left" ? dock.width - dock.sz(22) : dock.edge === "right" ? 0 : dock.width - dock.sz(22)
-                y: dock.edge === "top" ? dock.height - dock.sz(22) : dock.edge === "bottom" ? dock.height : dock.height
-                radiusX: dock.sz(22)
-                radiusY: dock.sz(22)
-                direction: PathArc.Clockwise
-            }
-            PathLine {
-                x: dock.edge === "right" ? 0 : dock.edge === "bottom" ? 0 : 0
-                y: dock.height
-            }
-            PathLine {
-                x: 0
-                y: dock.edge === "top" ? dock.sz(22) : 0
-            }
-            PathLine {
-                x: dock.edge === "top" ? dock.sz(22) : 0
-                y: 0
-            }
+            startX: 0; startY: 0
+            PathLine { x: dock.width - dock.sz(22); y: 0 }
+            PathArc { x: dock.width; y: dock.sz(22); radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+            PathLine { x: dock.width; y: dock.height - dock.sz(22) }
+            PathArc { x: dock.width - dock.sz(22); y: dock.height; radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+            PathLine { x: 0; y: dock.height }
+            PathLine { x: 0; y: 0 }
+        }
+        ShapePath {
+            visible: dock.edge === "right"
+            strokeWidth: 0
+            fillColor: Colours.surfaceColor
+            startX: dock.sz(22); startY: 0
+            PathLine { x: dock.width; y: 0 }
+            PathLine { x: dock.width; y: dock.height }
+            PathLine { x: dock.sz(22); y: dock.height }
+            PathArc { x: 0; y: dock.height - dock.sz(22); radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+            PathLine { x: 0; y: dock.sz(22) }
+            PathArc { x: dock.sz(22); y: 0; radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+        }
+        ShapePath {
+            visible: dock.edge === "bottom"
+            strokeWidth: 0
+            fillColor: Colours.surfaceColor
+            startX: dock.sz(22); startY: 0
+            PathLine { x: dock.width - dock.sz(22); y: 0 }
+            PathArc { x: dock.width; y: dock.sz(22); radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+            PathLine { x: dock.width; y: dock.height }
+            PathLine { x: 0; y: dock.height }
+            PathLine { x: 0; y: dock.sz(22) }
+            PathArc { x: dock.sz(22); y: 0; radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+        }
+        ShapePath {
+            visible: dock.edge === "top"
+            strokeWidth: 0
+            fillColor: Colours.surfaceColor
+            startX: 0; startY: 0
+            PathLine { x: dock.width; y: 0 }
+            PathLine { x: dock.width; y: dock.height - dock.sz(22) }
+            PathArc { x: dock.width - dock.sz(22); y: dock.height; radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+            PathLine { x: dock.sz(22); y: dock.height }
+            PathArc { x: 0; y: dock.height - dock.sz(22); radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
+            PathLine { x: 0; y: 0 }
         }
     }
     Item {
@@ -444,9 +452,10 @@ Window {
                     objectName: "dockAppsViewport"
                     Layout.fillWidth: !dock.vertical
                     Layout.fillHeight: dock.vertical
-                    Layout.preferredWidth: dock.vertical ? dock.sz(48) : Math.min(appsRow.width, dock.sz(360))
+                    Layout.minimumWidth: dock.vertical ? dock.sz(48) : dock.sz(96)
+                    Layout.preferredWidth: dock.vertical ? dock.sz(48) : Math.max(dock.sz(96), Math.min(appsRow.width, dock.sz(360)))
                     Layout.maximumWidth: dock.vertical ? dock.sz(48) : dock.sz(360)
-                    implicitWidth: dock.vertical ? dock.sz(48) : Math.min(appsRow.width, dock.sz(360))
+                    implicitWidth: dock.vertical ? dock.sz(48) : Math.max(dock.sz(96), Math.min(appsRow.width, dock.sz(360)))
                     implicitHeight: dock.vertical ? appsRow.height : dock.sz(48)
                     Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
                     flickableDirection: dock.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
