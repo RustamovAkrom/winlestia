@@ -298,16 +298,52 @@ Window {
     // Boîte de rognage fixe (jamais translatée) = bornes du contour du dock ; seul le contenu à l'intérieur glisse.
     // Surface unifiée de la barre : le dock ne doit pas être une simple colonne d’icônes transparente.
     // Le même matériau est utilisé sur les trois bords ; la géométrie reste propre à chaque orientation.
-    Rectangle {
+    // Single edge-connected surface: the screen-facing edge stays square and only
+    // the exposed inner corners are rounded, matching the Caelestia frame silhouette.
+    Shape {
         objectName: "dockSurface"
         anchors.fill: parent
-        anchors.margins: dock.vertical ? Appearance.px(5) : Appearance.px(3)
-        radius: Appearance.rounding.full
-        color: Qt.alpha(Colours.palette.m3surfaceContainer, Bridge.glassEnabled ? 0.97 : 1)
-        border.width: 1
-        border.color: Colours.palette.m3outlineVariant
-        antialiasing: true
-        z: -1
+        preferredRendererType: Shape.CurveRenderer
+        ShapePath {
+            strokeWidth: 0
+            fillColor: Colours.surfaceColor
+            startX: dock.edge === "right" ? dock.sz(22) : dock.edge === "bottom" ? dock.sz(22) : 0
+            startY: dock.edge === "top" ? dock.sz(22) : 0
+            PathLine {
+                x: dock.edge === "left" || dock.edge === "right" ? dock.width - (dock.edge === "right" ? 0 : dock.sz(22)) : dock.width - dock.sz(22)
+                y: dock.edge === "top" ? 0 : dock.edge === "bottom" ? 0 : 0
+            }
+            PathArc {
+                x: dock.edge === "left" ? dock.width : dock.edge === "right" ? dock.sz(22) : dock.width
+                y: dock.edge === "bottom" ? dock.sz(22) : dock.edge === "top" ? dock.height : dock.sz(22)
+                radiusX: dock.sz(22)
+                radiusY: dock.sz(22)
+                direction: PathArc.Clockwise
+            }
+            PathLine {
+                x: dock.edge === "right" ? dock.width : dock.width
+                y: dock.edge === "top" || dock.edge === "bottom" ? dock.height : dock.height - dock.sz(22)
+            }
+            PathArc {
+                x: dock.edge === "left" ? dock.width - dock.sz(22) : dock.edge === "right" ? 0 : dock.width - dock.sz(22)
+                y: dock.edge === "top" ? dock.height - dock.sz(22) : dock.edge === "bottom" ? dock.height : dock.height
+                radiusX: dock.sz(22)
+                radiusY: dock.sz(22)
+                direction: PathArc.Clockwise
+            }
+            PathLine {
+                x: dock.edge === "right" ? 0 : dock.edge === "bottom" ? 0 : 0
+                y: dock.height
+            }
+            PathLine {
+                x: 0
+                y: dock.edge === "top" ? dock.sz(22) : 0
+            }
+            PathLine {
+                x: dock.edge === "top" ? dock.sz(22) : 0
+                y: 0
+            }
+        }
     }
     Item {
         objectName: "dockClip"
