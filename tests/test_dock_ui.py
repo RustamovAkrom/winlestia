@@ -14,6 +14,8 @@ report_file = root / 'build' / 'dock-ui-report.json'
 EXPECTED = {
     'rootLoaded': 'the QML root object must load',
     'dockCentered': 'the dock must be horizontally centered on the screen',
+    'bottomDockIsContentSized': 'the bottom dock must not stretch across the entire monitor',
+    'appViewportBounded': 'the running-app area must use a bounded scroll viewport',
     'dockSurfacePresent': 'the dock must render its unified surface',
     'dockFlexibleSpacerPresent': 'the side bar must separate launch and system groups',
     'desktopIndicatorSurfacePresent': 'the workspace indicator must render as a grouped capsule',
