@@ -14,6 +14,8 @@ report_file = root / 'build' / 'dock-ui-report.json'
 EXPECTED = {
     'rootLoaded': 'the QML root object must load',
     'dockCentered': 'the dock must be horizontally centered on the screen',
+    'dockSurfacePresent': 'the dock must render its unified surface',
+    'dockFlexibleSpacerPresent': 'the side bar must separate launch and system groups',
     'reorderCommitEnqueuesCommand': 'committing a dock reorder must enqueue a dockApp/reorder command',
     'backgroundTab': 'the context menu must keep the background tab flag',
     'powerAwaitsConfirmation': 'the power menu must wait for confirmation (powerChoice empty)',
