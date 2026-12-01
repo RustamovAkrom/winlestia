@@ -18,6 +18,8 @@ EXPECTED = {
     'dockFlexibleSpacerPresent': 'the side bar must separate launch and system groups',
     'desktopIndicatorSurfacePresent': 'the workspace indicator must render as a grouped capsule',
     'dockClockPresent': 'the dock clock must render as a grouped status element',
+    'dockTraySurfacePresent': 'the notification tray must render inside a grouped capsule',
+    'dockPeripheralSurfacePresent': 'the peripheral battery group must use a consistent capsule surface',
     'reorderCommitEnqueuesCommand': 'committing a dock reorder must enqueue a dockApp/reorder command',
     'backgroundTab': 'the context menu must keep the background tab flag',
     'powerAwaitsConfirmation': 'the power menu must wait for confirmation (powerChoice empty)',
