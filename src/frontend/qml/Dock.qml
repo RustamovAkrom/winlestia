@@ -437,7 +437,7 @@ Window {
                                 height: dock.sz(46)
                                 radius: Appearance.rounding.normal
                                 x: dock.vertical ? 0 : dock.visualIndex(index) * dock.sz(50) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0)
-                                y: dock.vertical ? dock.visualIndex(index) * dock.sz(46) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0) : 0
+                                y: dock.vertical ? dock.visualIndex(index) * dock.sz(50) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0) : 0
                                 z: dock.dragId === modelData.id ? 10 : 0
                                 Behavior on x {
                                     Anim {
@@ -447,7 +447,7 @@ Window {
                                 }
                                 transform: Translate {
                                     x: dock.vertical ? 0 : dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(50) : 0
-                                    y: dock.vertical && dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(46) : 0
+                                    y: dock.vertical && dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(50) : 0
                                 }
                                 color: modelData.active ? Colours.palette.m3secondaryContainer : previewHover.hovered ? Colours.palette.m3surfaceContainerHigh : "transparent"
                                 StateLayer {
