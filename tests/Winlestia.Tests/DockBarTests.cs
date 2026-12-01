@@ -7,10 +7,10 @@ namespace Winlestia.Tests;
 public class DockBarTests
 {
     [Fact]
-    public void AutoHideDefaultsToOnForExistingFiles()
+    public void FixedDockDefaultsToVisibleForExistingFiles()
     {
-        Assert.True(new Preferences().DockAutoHide);
-        Assert.True(JsonSerializer.Deserialize<Preferences>("{\"ReplaceTaskbar\":true,\"DockVisible\":true}")!.DockAutoHide);
+        Assert.False(new Preferences().DockAutoHide);
+        Assert.False(JsonSerializer.Deserialize<Preferences>("{\"ReplaceTaskbar\":true,\"DockVisible\":true}")!.DockAutoHide);
         var off = JsonSerializer.Deserialize<Preferences>("{\"DockAutoHide\":false}")!;
         Assert.False(off.DockAutoHide);
         Assert.True(off.ReplaceTaskbar);   // la barre Windows reste masquée dans les deux modes
@@ -53,7 +53,7 @@ public class DockBarTests
         Store.MigrateSettings(legacy);
         Assert.Equal(DockItems.DefaultBar, legacy.DockBar);
         Assert.Equal(DockItems.DefaultDrawer, legacy.DockDrawer);
-        Assert.Equal(3, legacy.SettingsSchema);
+        Assert.Equal(Store.SettingsSchemaCurrent, legacy.SettingsSchema);
     }
 
     [Fact]
