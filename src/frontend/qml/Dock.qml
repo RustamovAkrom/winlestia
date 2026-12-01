@@ -405,6 +405,7 @@ Window {
                     Layout.bottomMargin: dock.vertical ? Appearance.padding.smaller : 0
                 }
                 Flickable {
+                    objectName: "dockAppsViewport"
                     Layout.fillWidth: !dock.vertical
                     Layout.fillHeight: dock.vertical
                     Layout.preferredWidth: dock.vertical ? dock.sz(48) : Math.min(appsRow.width, dock.sz(360))
