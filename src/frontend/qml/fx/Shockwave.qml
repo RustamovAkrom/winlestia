@@ -9,7 +9,7 @@ import qs.config
 Item {
     id: root
 
-    property bool enabled: true
+    override property bool enabled: true
     // Fenêtre du shell : l'onde se place juste en dessous (jamais au-dessus du panneau).
     property var shell: null
     // Capture synchrone sur le fil graphique : au-delà de ce budget (ms), l'onde est coupée pour le reste de la session.
