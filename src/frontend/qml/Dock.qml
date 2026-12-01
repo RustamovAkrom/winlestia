@@ -305,8 +305,8 @@ Window {
                 columns: dock.vertical ? 1 : 0
                 rows: dock.vertical ? 0 : 1
                 anchors.fill: parent
-                anchors.topMargin: dock.vertical && !dock.pinned ? dock.sideMargins / 2 : dock.pinned ? 0 : Appearance.padding.smaller
-                anchors.bottomMargin: dock.vertical && !dock.pinned ? dock.sideMargins / 2 : dock.pinned ? 0 : Appearance.padding.smaller
+                anchors.topMargin: dock.vertical ? Appearance.px(2) : dock.pinned ? 0 : Appearance.padding.smaller
+                anchors.bottomMargin: dock.vertical ? Appearance.px(2) : dock.pinned ? 0 : Appearance.padding.smaller
                 anchors.leftMargin: dock.vertical ? Appearance.padding.smaller : Bridge.frameEnabled && !Bridge.screenFullscreen ? 34 : Appearance.spacing.large
                 anchors.rightMargin: dock.vertical ? Appearance.padding.smaller : Bridge.frameEnabled && !Bridge.screenFullscreen ? 34 : Appearance.spacing.large
                 rowSpacing: Appearance.padding.small
