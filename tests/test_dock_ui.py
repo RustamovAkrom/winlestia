@@ -14,6 +14,7 @@ report_file = root / 'build' / 'dock-ui-report.json'
 EXPECTED = {
     'rootLoaded': 'the QML root object must load',
     'dockCentered': 'the dock must be horizontally centered on the screen',
+    'bottomContentCentered': 'the bottom taskbar content group must be centered, not clustered on the left',
     'bottomDockIsContentSized': 'the bottom dock must not stretch across the entire monitor',
     'appViewportBounded': 'the running-app area must use a bounded scroll viewport',
     'dockSurfacePresent': 'the dock must render its unified surface',
