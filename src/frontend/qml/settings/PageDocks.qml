@@ -146,7 +146,6 @@ ColumnLayout {
                     namePrefix: "dockEdge-"
                     model: [
                         { label: qsTr("Gauche"), value: "left" },
-                        { label: qsTr("Haut"), value: "top" },
                         { label: qsTr("Droite"), value: "right" },
                         { label: qsTr("Bas"), value: "bottom" }
                     ]
