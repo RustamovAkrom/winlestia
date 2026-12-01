@@ -141,7 +141,13 @@ def _targets(others, work, axis):
     other_index = 1 - index
     length = work[index]
     start, count = _axis_grid(length)  # bords de la grille dessinée, pas ceux de la zone
-    out += [(start, None, None), (start + count * PITCH - GUTTER, None, None), (length / 2, None, None)]
+    out += [
+        (MARGIN, None, None),
+        (length - MARGIN, None, None),
+        (start, None, None),
+        (start + count * PITCH - GUTTER, None, None),
+        (length / 2, None, None),
+    ]
     for rect in others:
         lo, hi = rect[other_index], rect[other_index] + rect[other_index + 2]
         out += [(rect[index], lo, hi), (rect[index] + rect[size] / 2, lo, hi), (rect[index] + rect[size], lo, hi)]
