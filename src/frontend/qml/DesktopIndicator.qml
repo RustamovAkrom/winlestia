@@ -21,6 +21,18 @@ Item {
     implicitWidth: visible ? (vertical ? addButton.implicitWidth : pills.width + 8 + addButton.implicitWidth + 4) : 0
     implicitHeight: vertical ? (visible ? pills.height + 8 + addButton.implicitHeight + 4 : 0) : Appearance.px(32)
     Accessible.name: qsTr("Bureaux virtuels")
+
+    // Caelestia-style grouped workspace capsule instead of isolated dots on the bar.
+    Rectangle {
+        objectName: "desktopIndicatorSurface"
+        anchors.fill: parent
+        radius: Appearance.rounding.full
+        color: Colours.palette.m3surfaceContainer
+        border.width: 1
+        border.color: Colours.palette.m3outlineVariant
+        antialiasing: true
+    }
+
     // « + » = Win+Ctrl+D sur geste utilisateur (VirtualDesktops.CreateNew) ; Windows crée le bureau et y bascule.
     IconButton {
         id: addButton
@@ -32,6 +44,8 @@ Item {
         anchors.rightMargin: Appearance.px(2)
         anchors.bottomMargin: Appearance.px(2)
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
+        implicitWidth: Appearance.px(30)
+        implicitHeight: Appearance.px(30)
         icon: "add"
         type: IconButton.Text
         Accessible.name: qsTr("Nouveau bureau")
@@ -60,15 +74,24 @@ Item {
                 id: cell
                 required property int index
                 readonly property bool active: index === root.current
-                width: root.vertical ? Appearance.px(32) : pill.width + 8
-                height: root.vertical ? pill.height + 8 : root.implicitHeight
+                width: root.vertical ? Appearance.px(36) : pill.width + Appearance.px(12)
+                height: root.vertical ? pill.height + Appearance.px(10) : root.implicitHeight
                 Rectangle {
                     id: pill
                     anchors.centerIn: parent
-                    height: root.vertical ? (cell.active ? 18 : 8) : Appearance.px(8)
-                    radius: Appearance.px(4)
-                    width: root.vertical ? Appearance.px(8) : (cell.active ? 18 : 8)
+                    height: root.vertical ? (cell.active ? Appearance.px(22) : Appearance.px(9)) : Appearance.px(9)
+                    radius: Appearance.px(5)
+                    width: root.vertical ? Appearance.px(9) : (cell.active ? Appearance.px(22) : Appearance.px(9))
                     color: cell.active ? Colours.palette.m3primary : Colours.palette.m3outline
+                    opacity: cell.active ? 1 : 0.72
+                    Behavior on opacity {
+                        enabled: !Appearance.reducedEffects
+                        NumberAnimation { duration: Appearance.anim.durations.small }
+                    }
+                    Behavior on height {
+                        enabled: !Appearance.reducedEffects
+                        Anim { duration: Appearance.anim.durations.small }
+                    }
                     Behavior on width {
                         enabled: !Appearance.reducedEffects
                         Anim {
