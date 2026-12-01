@@ -198,7 +198,7 @@ Window {
         customWidth > 0 ? Math.max(Appearance.px(560), customWidth) : Appearance.px(560),
         (vertical ? dockRow.implicitHeight : dockRow.implicitWidth) + sideMargins)
     width: vertical ? sz(pinned ? 72 : 92)
-        : pinned ? Bridge.screenWidth : Math.min(Bridge.screenWidth - 24, wantedLength)
+        : Math.min(Bridge.screenWidth - 24, Math.max(sz(560), wantedLength))
     Behavior on width {
         enabled: dock.visible && !Appearance.reducedEffects && !dock.pinned
         Anim {
@@ -407,7 +407,9 @@ Window {
                 Flickable {
                     Layout.fillWidth: !dock.vertical
                     Layout.fillHeight: dock.vertical
-                    implicitWidth: dock.vertical ? dock.sz(48) : appsRow.width
+                    Layout.preferredWidth: dock.vertical ? dock.sz(48) : Math.min(appsRow.width, dock.sz(360))
+                    Layout.maximumWidth: dock.vertical ? dock.sz(48) : dock.sz(360)
+                    implicitWidth: dock.vertical ? dock.sz(48) : Math.min(appsRow.width, dock.sz(360))
                     implicitHeight: dock.vertical ? appsRow.height : dock.sz(48)
                     Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
                     flickableDirection: dock.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
@@ -415,6 +417,7 @@ Window {
                     topMargin: dock.vertical && dock.pinned ? Math.max(0, (height - appsRow.height) / 2) : 0
                     contentWidth: dock.vertical ? width : appsRow.width
                     contentHeight: dock.vertical ? appsRow.height : height
+                    // App icons stay in a bounded viewport; overflow scrolls instead of stretching the taskbar.
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
                     // Molette : défilement horizontal quand la liste dépasse l'écran.
