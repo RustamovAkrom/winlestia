@@ -363,6 +363,7 @@ Window {
             }
             GridLayout {
                 id: dockRow
+                objectName: "dockRow"
                 columns: dock.vertical ? 1 : 0
                 rows: dock.vertical ? 0 : 1
                 // Side rails fill the screen edge; the bottom/top bar keeps its content group centered.
