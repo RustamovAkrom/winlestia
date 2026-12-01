@@ -166,13 +166,10 @@ Expand-Archive -Path $zip -DestinationPath $pyDir -Force
 
 Write-Host '→ Build environment Python' -ForegroundColor Cyan
 $pythonBuildEnv = Join-Path $root 'build\python-build-venv'
-if (-not (Test-Path (Join-Path $pythonBuildEnv 'Scripts\python.exe'))) {
-    python -m venv $pythonBuildEnv
-    if ($LASTEXITCODE -ne 0) { throw 'Création de l’environnement de build Python échouée.' }
-}
+
 $buildPython = Join-Path $pythonBuildEnv 'Scripts\python.exe'
 & $buildPython -m pip install --disable-pip-version-check --no-deps --require-hashes -r (Join-Path $root 'src\frontend\requirements-build.lock.txt')
-if ($LASTEXITCODE -ne 0) { throw 'Installation des dépendances de build Python échouée.' }
+if ($LASTEXITCODE -ne 0) { throw "Installation des dépendances de build Python échouée." }
 if (-not (Get-Command cmake.exe -ErrorAction SilentlyContinue)) {
     throw 'CMake is required to build material-color-utilities. Install the C++ CMake tools component in Visual Studio Build Tools.'
 }
