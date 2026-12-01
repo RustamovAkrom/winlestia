@@ -166,8 +166,17 @@ Expand-Archive -Path $zip -DestinationPath $pyDir -Force
 
 Write-Host '→ Build environment Python' -ForegroundColor Cyan
 $pythonBuildEnv = Join-Path $root 'build\python-build-venv'
-
 $buildPython = Join-Path $pythonBuildEnv 'Scripts\python.exe'
+
+# Reuse a valid build venv, but create it when running from a clean checkout/CI workspace.
+# The system Python selected by setup-python is pinned by the CI workflow (3.14.10).
+if (-not (Test-Path $buildPython)) {
+    New-Item -ItemType Directory -Force -Path (Split-Path $pythonBuildEnv -Parent) | Out-Null
+    python -m venv $pythonBuildEnv
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $buildPython)) {
+        throw 'Impossible de créer l’environnement Python de build.'
+    }
+}
 & $buildPython -m pip install --disable-pip-version-check --no-deps --require-hashes -r (Join-Path $root 'src\frontend\requirements-build.lock.txt')
 if ($LASTEXITCODE -ne 0) { throw "Installation des dépendances de build Python échouée." }
 if (-not (Get-Command cmake.exe -ErrorAction SilentlyContinue)) {
