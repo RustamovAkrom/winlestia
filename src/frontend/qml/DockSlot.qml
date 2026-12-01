@@ -53,7 +53,12 @@ IconButton {
     }
     type: IconButton.Text
     checked: on
-    color: on ? Colours.palette.m3secondaryContainer : "transparent"
+    color: on ? Colours.palette.m3secondaryContainer : hover.hovered ? Colours.palette.m3surfaceContainerHigh : "transparent"
+    scale: hover.hovered ? 1.05 : 1
+    Behavior on scale {
+        enabled: !Appearance.reducedEffects
+        Anim { duration: Appearance.anim.durations.small }
+    }
     disabled: !available
     opacity: available ? 1 : 0.38
     Accessible.name: itemId === "autoTile" ? qsTr("Organisation automatique") : title
