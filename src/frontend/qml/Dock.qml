@@ -197,7 +197,7 @@ Window {
     readonly property real wantedLength: Math.max(
         customWidth > 0 ? Math.max(Appearance.px(560), customWidth) : Appearance.px(560),
         (vertical ? dockRow.implicitHeight : dockRow.implicitWidth) + sideMargins)
-    width: vertical ? sz(pinned ? 64 : 84)
+    width: vertical ? sz(pinned ? 72 : 92)
         : pinned ? Bridge.screenWidth : Math.min(Bridge.screenWidth - 24, wantedLength)
     Behavior on width {
         enabled: dock.visible && !Appearance.reducedEffects && !dock.pinned
@@ -212,7 +212,7 @@ Window {
     function sz(value) {
         return Math.max(1, Math.round(Appearance.px(value) * dockScale));
     }
-    height: vertical ? Bridge.screenHeight - (pinned ? 0 : 2 * Math.max(0, Config.border.thickness)) : sz(pinned ? 64 : 84)
+    height: vertical ? Bridge.screenHeight - (pinned ? 0 : 2 * Math.max(0, Config.border.thickness)) : sz(pinned ? 72 : 92)
     onHeightChanged: {
         Bridge.updateSurfaces();
         reportBar();
@@ -401,8 +401,8 @@ Window {
                 Flickable {
                     Layout.fillWidth: !dock.vertical
                     Layout.fillHeight: dock.vertical
-                    implicitWidth: dock.vertical ? dock.sz(44) : appsRow.width
-                    implicitHeight: dock.vertical ? appsRow.height : dock.sz(44)
+                    implicitWidth: dock.vertical ? dock.sz(48) : appsRow.width
+                    implicitHeight: dock.vertical ? appsRow.height : dock.sz(48)
                     Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
                     flickableDirection: dock.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
                     leftMargin: !dock.vertical && dock.pinned ? Math.max(0, (width - appsRow.width) / 2) : 0
@@ -426,8 +426,8 @@ Window {
                     }
                     Item {
                         id: appsRow
-                        width: dock.vertical ? dock.sz(44) : dock.dockItems.length * dock.sz(50) + (dock.pinnedCount > 0 ? dock.sz(14) : 0)
-                        height: dock.vertical ? dock.dockItems.length * dock.sz(50) + (dock.pinnedCount > 0 ? dock.sz(14) : 0) : dock.sz(44)
+                        width: dock.vertical ? dock.sz(48) : dock.dockItems.length * dock.sz(54) + (dock.pinnedCount > 0 ? dock.sz(16) : 0)
+                        height: dock.vertical ? dock.dockItems.length * dock.sz(54) + (dock.pinnedCount > 0 ? dock.sz(16) : 0) : dock.sz(48)
                         Repeater {
                             model: dock.dockItems
                             StyledRect {
@@ -435,10 +435,10 @@ Window {
                                 required property var modelData
                                 required property int index
                                 objectName: "dock-app-" + modelData.id
-                                width: dock.sz(46)
-                                height: dock.sz(46)
+                                width: dock.sz(50)
+                                height: dock.sz(50)
                                 radius: Appearance.rounding.normal
-                                x: dock.vertical ? 0 : dock.visualIndex(index) * dock.sz(50) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0)
+                                x: dock.vertical ? 0 : dock.visualIndex(index) * dock.sz(54) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0)
                                 y: dock.vertical ? dock.visualIndex(index) * dock.sz(50) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0) : 0
                                 z: dock.dragId === modelData.id ? 10 : 0
                                 Behavior on x {
@@ -448,7 +448,7 @@ Window {
                                     }
                                 }
                                 transform: Translate {
-                                    x: dock.vertical ? 0 : dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(50) : 0
+                                    x: dock.vertical ? 0 : dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(54) : 0
                                     y: dock.vertical && dock.dragId === app.modelData.id ? dock.dragDelta + (dock.dragIndex - dock.dropIndex) * dock.sz(50) : 0
                                 }
                                 color: modelData.active ? Colours.palette.m3secondaryContainer : previewHover.hovered ? Colours.palette.m3surfaceContainerHigh : "transparent"
@@ -524,7 +524,7 @@ Window {
                                         if (moving) {
                                             dock.dragDelta = delta;
                                             dock.dropIndex = Math.max(0, Math.min(dock.pinnedCount - 1,
-                                                dock.dragIndex + Math.round(delta / dock.sz(50))));
+                                                dock.dragIndex + Math.round(delta / dock.sz(54))));
                                         }
                                     }
                                     function finish() {
@@ -566,10 +566,10 @@ Window {
                                 }
                                 Image {
                                     anchors.centerIn: parent
-                                    width: dock.sz(32)
-                                    height: dock.sz(32)
-                                    sourceSize.width: Math.ceil(32 * dock.dockScale * Screen.devicePixelRatio)
-                                    sourceSize.height: Math.ceil(32 * dock.dockScale * Screen.devicePixelRatio)
+                                    width: dock.sz(36)
+                                    height: dock.sz(36)
+                                    sourceSize.width: Math.ceil(36 * dock.dockScale * Screen.devicePixelRatio)
+                                    sourceSize.height: Math.ceil(36 * dock.dockScale * Screen.devicePixelRatio)
                                     fillMode: Image.PreserveAspectFit
                                     asynchronous: true
                                     source: Bridge.iconUrl(app.modelData.id, Bridge.iconRevision)
@@ -614,8 +614,8 @@ Window {
                     }
                     Layout.preferredWidth: dock.vertical ? dock.sz(40) : w
                     Layout.preferredHeight: dock.vertical ? w : dock.sz(40)
-                    implicitWidth: dock.sz(40)
-                    implicitHeight: dock.sz(40)
+                    implicitWidth: dock.sz(48)
+                    implicitHeight: dock.sz(48)
                     clip: true
                     GridLayout {
                         id: drawerRow
@@ -654,8 +654,8 @@ Window {
                     id: drawerToggle
                     objectName: "dockDrawer"
                     visible: dock.layoutLists.drawer.length > 0
-                    implicitWidth: dock.sz(24)
-                    implicitHeight: dock.sz(24)
+                    implicitWidth: dock.sz(40)
+                    implicitHeight: dock.sz(40)
                     Layout.alignment: Qt.AlignHCenter
                     icon: dock.vertical ? (drawer.open ? "expand_less" : "expand_more") : (drawer.open ? "chevron_right" : "chevron_left")
                     type: IconButton.Text
