@@ -444,7 +444,7 @@ Window {
                                 width: dock.sz(50)
                                 height: dock.sz(50)
                                 radius: Appearance.rounding.normal
-                                x: dock.vertical ? 0 : dock.visualIndex(index) * dock.sz(54) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0)
+                                x: dock.vertical ? 0 : dock.visualIndex(index) * dock.sz(54) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(16) : 0)
                                 y: dock.vertical ? dock.visualIndex(index) * dock.sz(54) + (index >= dock.pinnedCount && dock.pinnedCount > 0 ? dock.sz(14) : 0) : 0
                                 z: dock.dragId === modelData.id ? 10 : 0
                                 Behavior on x {
