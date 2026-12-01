@@ -119,9 +119,9 @@ Window {
             kind, data, vertical ? dock.x + dock.offset : point.x,
             vertical ? point.y : dock.y + dock.offset);
     }
-    property bool shown: Bridge.preview
-    // Dock fixe (dockAutoHide désactivé) : occupe le bord configuré et réserve le même côté via l'AppBar Windows.
-    // En plein écran elle redevient le dock flottant révélé à la demande.
+    readonly property string visibilityMode: Bridge.settings.dockVisibilityMode ?? "fixed"
+    property bool shown: Bridge.preview || visibilityMode !== "hide"
+    // fixed réserve le bord ; smart s'affiche au démarrage puis se masque à la sortie ; hide démarre masqué.
     readonly property string edge: Bridge.settings.dockEdge ?? "left"
     readonly property bool vertical: edge === "left" || edge === "right"
     onEdgeChanged: {
@@ -132,7 +132,7 @@ Window {
     function hiddenOffset() {
         return (edge === "left" || edge === "top" ? -1 : 1) * hideDistance;
     }
-    readonly property bool pinned: Bridge.dockStatic && !Bridge.screenFullscreen && !Bridge.dockQuiet
+    readonly property bool pinned: visibilityMode === "fixed" && Bridge.dockStatic && !Bridge.screenFullscreen && !Bridge.dockQuiet
     onPinnedChanged: {
         if (pinned)
             shown = true;
@@ -180,6 +180,12 @@ Window {
         syncShown();
     }
     Component.onCompleted: {
+        shown = Bridge.preview || visibilityMode !== "hide";
+        syncShown();
+        reportBar();
+    }
+    onVisibilityModeChanged: {
+        shown = Bridge.preview || visibilityMode !== "hide";
         syncShown();
         reportBar();
     }
