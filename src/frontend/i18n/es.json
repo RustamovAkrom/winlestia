@@ -1431,5 +1431,9 @@
  "Gauche": "Izquierda",
  "Haut": "Arriba",
  "Droite": "Derecha",
- "Bas": "Abajo"
+ "Bas": "Abajo",
+ "Système et réseaux": "Sistema y redes",
+ "Sortie audio et volume": "Salida de audio y volumen",
+ "Luminosité et affichage": "Brillo y pantalla",
+ "Микрофон": "Micrófono"
 }
