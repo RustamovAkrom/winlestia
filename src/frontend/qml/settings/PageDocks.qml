@@ -173,6 +173,7 @@ ColumnLayout {
                     color: Colours.palette.m3onSurfaceVariant
                 }
                 SettingsChips {
+                    id: visibility
                     objectName: "dockVisibilityModeSelector"
                     namePrefix: "dockVisibility-"
                     model: [
