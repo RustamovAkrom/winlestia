@@ -3,7 +3,7 @@ from pathlib import Path
 import sys, tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src/frontend'))
-from localization import Translator, windows_language
+from localization import LANGUAGES, Translator, windows_language
 from search import palette_search
 
 
@@ -14,7 +14,7 @@ def test_language_selection_and_persistence():
             t.select(mode)
             assert t.translate('', 'Paramètres') == expected, f'mode {mode}: wrong translation of "Paramètres"'
         t.select('auto')
-        assert t.language in ('en', 'fr', 'es'), f'auto mode resolved to unsupported language {t.language!r}'
+        assert t.language in LANGUAGES, f'auto mode resolved to unsupported language {t.language!r}'
         t.select('es')
         assert Translator(path).mode == 'es', 'selected language must persist across Translator instances'
 
