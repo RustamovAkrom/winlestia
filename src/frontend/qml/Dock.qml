@@ -122,7 +122,7 @@ Window {
     property bool shown: Bridge.preview
     // Dock fixe (dockAutoHide désactivé) : occupe le bord configuré et réserve le même côté via l'AppBar Windows.
     // En plein écran elle redevient le dock flottant révélé à la demande.
-    readonly property string edge: Bridge.settings.dockEdge ?? "bottom"
+    readonly property string edge: Bridge.settings.dockEdge ?? "left"
     readonly property bool vertical: edge === "left" || edge === "right"
     onEdgeChanged: {
         reportBar();
