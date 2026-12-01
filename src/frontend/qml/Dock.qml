@@ -115,9 +115,11 @@ Window {
     }
     function showMenu(kind, data, item) {
         const point = item.mapToGlobal(item.width / 2, item.height / 2);
-        dockMenu.openAt(
-            kind, data, vertical ? dock.x + dock.offset : point.x,
-            vertical ? point.y : dock.y + dock.offset);
+        const menuCenterX = !vertical ? point.x
+            : edge === "left"
+                ? dock.x + dock.width + dockMenu.width / 2 + Appearance.px(10)
+                : dock.x - dockMenu.width / 2 - Appearance.px(10);
+        dockMenu.openAt(kind, data, menuCenterX, vertical ? point.y : dock.y + dock.offset);
     }
     readonly property string visibilityMode: Bridge.settings.dockVisibilityMode ?? "fixed"
     property bool shown: Bridge.preview || visibilityMode !== "hide"
