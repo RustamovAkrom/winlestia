@@ -287,8 +287,19 @@ internal sealed partial class QtShellBridge
                 Store.State.BookmarksIconSize = (int)Math.Round(Math.Clamp(Number(c.Args, "value"), 32, 72));
                 break;
             case "dockAutoHide":
-                Store.State.DockAutoHide = Flag(c.Args, "enabled");
+                Store.State.DockVisibilityMode = Flag(c.Args, "enabled") ? "smart" : "fixed";
+                Store.State.DockAutoHide = Store.State.DockVisibilityMode != "fixed";
                 break;
+            case "dockVisibilityMode":
+                {
+                    string mode = Text(c.Args, "value");
+                    if (mode is "fixed" or "smart" or "hide")
+                    {
+                        Store.State.DockVisibilityMode = mode;
+                        Store.State.DockAutoHide = mode != "fixed";
+                    }
+                    break;
+                }
             case "dockScale":
                 Store.State.DockScale = (int)Math.Round(Math.Clamp(Number(c.Args, "value"), 75, 150));
                 break;
