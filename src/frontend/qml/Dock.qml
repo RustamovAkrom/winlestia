@@ -636,6 +636,7 @@ Window {
                                 id: drawerSlot
                                 required property var modelData
                                 itemId: modelData
+                                buttonSize: dock.sz(48)
                                 onMenuRequested: name => dock.showMenu(name, {}, drawerSlot)
                             }
                         }
@@ -683,6 +684,7 @@ Window {
                         id: barSlot
                         required property var modelData
                         itemId: modelData
+                        buttonSize: dock.sz(48)
                         onMenuRequested: name => dock.showMenu(name, {}, barSlot)
                     }
                 }
