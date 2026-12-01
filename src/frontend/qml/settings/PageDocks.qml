@@ -156,24 +156,33 @@ ColumnLayout {
         }
 
         SettingsRow {
-            rowId: "dockAutoHide"
+            rowId: "dockVisibilityMode"
             preview: Component {
                 SystemPreview {
                     kind: "dockMode"
-                    value: taskbar.checked
+                    value: visibility.current
                 }
             }
-            target: taskbar
-
-            SettingsSwitch {
-                id: taskbar
-
-                objectName: "dockAutoHideToggle"
-                value: Bridge.settings.dockAutoHide ?? true
-                onToggled: Bridge.action("preference", {
-                    key: "dockAutoHide",
-                    enabled: checked
-                })
+            below: true
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: Appearance.spacing.small
+                StyledText {
+                    text: qsTr("Comportement du dock")
+                    font.pointSize: Appearance.font.size.small
+                    color: Colours.palette.m3onSurfaceVariant
+                }
+                SettingsChips {
+                    objectName: "dockVisibilityModeSelector"
+                    namePrefix: "dockVisibility-"
+                    model: [
+                        { label: qsTr("Fixe"), value: "fixed" },
+                        { label: qsTr("Intelligent"), value: "smart" },
+                        { label: qsTr("Masquer"), value: "hide" }
+                    ]
+                    current: Bridge.settings.dockVisibilityMode ?? "fixed"
+                    onChosen: value => Bridge.action("preference", { key: "dockVisibilityMode", value: value })
+                }
             }
         }
 
