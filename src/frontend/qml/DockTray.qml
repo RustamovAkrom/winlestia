@@ -35,6 +35,15 @@ Item {
     visible: w > 0.5
     clip: true
 
+    StyledRect {
+        objectName: "dockTraySurface"
+        anchors.fill: parent
+        radius: Appearance.rounding.full
+        color: Colours.palette.m3surfaceContainer
+        border.width: 1
+        border.color: Colours.palette.m3outlineVariant
+    }
+
     ListModel {
         id: trayModel
     }
