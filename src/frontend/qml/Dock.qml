@@ -773,7 +773,9 @@ Window {
                     }
                     Column {
                         id: clockColumn
-                        anchors.centerIn: parent
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
                         spacing: Appearance.px(2)
                         StyledText {
                             id: clockText
