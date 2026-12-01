@@ -575,6 +575,7 @@ Window {
                                     }
                                 }
                                 Image {
+                                    id: appIcon
                                     anchors.centerIn: parent
                                     width: dock.sz(36)
                                     height: dock.sz(36)
@@ -583,6 +584,13 @@ Window {
                                     fillMode: Image.PreserveAspectFit
                                     asynchronous: true
                                     source: Bridge.iconUrl(app.modelData.id, Bridge.iconRevision)
+                                }
+                                MaterialIcon {
+                                    anchors.centerIn: parent
+                                    visible: appIcon.status !== Image.Ready
+                                    text: "apps"
+                                    font.pointSize: Appearance.font.size.large
+                                    color: Colours.palette.m3onSurfaceVariant
                                 }
                                 Rectangle {
                                     anchors.bottom: dock.vertical ? undefined : parent.bottom
