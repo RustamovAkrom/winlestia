@@ -18,7 +18,7 @@ Item {
     // Clic droit sur un point : Dock.qml ouvre le menu partagé du dock (kind « desktop ») ancré sur ce point. Absent avec un seul bureau.
     signal menuRequested(Item anchor, var data)
     visible: (Bridge.settings.desktopIndicator ?? true) && count > 0
-    implicitWidth: visible ? (vertical ? addButton.implicitWidth : pills.width + 8 + addButton.implicitWidth + 4) : 0
+    implicitWidth: visible ? (vertical ? Math.max(addButton.implicitWidth, Appearance.px(36)) : pills.width + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
     implicitHeight: vertical ? (visible ? pills.height + 8 + addButton.implicitHeight + 4 : 0) : Appearance.px(32)
     Accessible.name: qsTr("Bureaux virtuels")
 
