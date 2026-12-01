@@ -80,6 +80,38 @@ public class StorePreferencesTests
     }
 
     [Fact]
+    public void DockVisibilityModeDefaultsToFixedAndRejectsUnknownValues()
+    {
+        var defaults = new Preferences();
+        defaults.Normalize();
+        Assert.Equal("fixed", defaults.DockVisibilityMode);
+        Assert.False(defaults.DockAutoHide);
+
+        var smart = new Preferences { DockVisibilityMode = "smart" };
+        smart.Normalize();
+        Assert.Equal("smart", smart.DockVisibilityMode);
+        Assert.True(smart.DockAutoHide);
+
+        var hidden = new Preferences { DockVisibilityMode = "hide" };
+        hidden.Normalize();
+        Assert.Equal("hide", hidden.DockVisibilityMode);
+
+        var invalid = new Preferences { DockVisibilityMode = "unexpected" };
+        invalid.Normalize();
+        Assert.Equal("fixed", invalid.DockVisibilityMode);
+    }
+
+    [Fact]
+    public void SettingsMigrationMakesDockFixedByDefault()
+    {
+        var legacy = new Preferences { SettingsSchema = 3, DockAutoHide = true };
+        Store.MigrateSettings(legacy);
+        Assert.Equal(4, legacy.SettingsSchema);
+        Assert.Equal("fixed", legacy.DockVisibilityMode);
+        Assert.False(legacy.DockAutoHide);
+    }
+
+    [Fact]
     public void NormalizeResetsUnknownThemeHomeScopeAndDictationKey()
     {
         var p = new Preferences { Theme = "inexistant", HomeScope = "autre", DictationKey = 999 };
