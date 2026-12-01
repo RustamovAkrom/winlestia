@@ -8,7 +8,7 @@ front = Path(os.environ.get('WINLESTIA_FRONTEND', root / 'src/frontend'))
 sys.path.insert(0, str(front))
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 import frontend as f
-from PySide6.QtCore import QCoreApplication, QMetaObject, QTimer, QObject, Qt
+from PySide6.QtCore import QMetaObject, QTimer, QObject
 
 report = {}
 load = f.QQmlApplicationEngine.load
