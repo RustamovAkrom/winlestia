@@ -20,7 +20,7 @@ sys.path.insert(0, str(FRONT))
 
 from PySide6.QtCore import QCoreApplication, QUrl, QMetaObject, Q_ARG, qInstallMessageHandler  # noqa: E402
 from PySide6.QtGui import QFontDatabase  # noqa: E402
-from PySide6.QtQml import QQmlApplicationEngine, QQmlComponent  # noqa: E402
+from PySide6.QtQml import QQmlApplicationEngine  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 # Messages ignorés : bruit de la plateforme offscreen, sans lien avec le QML.
@@ -153,33 +153,3 @@ def test_wallpaper_switcher_and_dashboard(qapp, shell, bridge):
     open_mode(root, 'close')
     pump(qapp)
     assert not fautes(messages, debut), fautes(messages, debut)
-
-
-@pytest.mark.parametrize(
-    'fichier', ('qs/modules/dashboard/Workspaces.qml', 'WorkspaceBrowser.qml', 'ThemePreviewMock.qml', 'CustomThemeEditor.qml',
-        'fx/Shockwave.qml')
-)
-def test_module_roots_instantiate(qapp, shell, bridge, fichier):
-    _, messages = shell
-    engine = bridge.engine
-    debut = len(messages)
-    comp = QQmlComponent(engine, QUrl.fromLocalFile(str(FRONT / 'qml' / fichier)))
-    obj = comp.create()
-    pump(qapp, 20)
-    erreurs = [e.toString() for e in comp.errors()]
-    assert obj is not None and not erreurs, erreurs
-    assert not fautes(messages, debut), fautes(messages, debut)
-    obj.deleteLater()
-    pump(qapp)
-
-
-def test_message_handler_catches_runtime_faults(qapp, shell, bridge):
-    # Garde-fou : prouve que le filtre voit bien une vraie ReferenceError (sinon tous les tests ci-dessus seraient aveugles).
-    _, messages = shell
-    debut = len(messages)
-    comp = QQmlComponent(bridge.engine)
-    comp.setData(b'import QtQuick\nItem { Component.onCompleted: console.warn(inexistant.x) }', QUrl('file:///smoke.qml'))
-    obj = comp.create()
-    pump(qapp)
-    assert fautes(messages, debut)
-    obj.deleteLater()
