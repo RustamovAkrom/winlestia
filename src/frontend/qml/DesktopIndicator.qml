@@ -18,8 +18,8 @@ Item {
     // Clic droit sur un point : Dock.qml ouvre le menu partagé du dock (kind « desktop ») ancré sur ce point. Absent avec un seul bureau.
     signal menuRequested(Item anchor, var data)
     visible: (Bridge.settings.desktopIndicator ?? true) && count > 0
-    implicitWidth: visible ? (vertical ? Math.max(addButton.implicitWidth, Appearance.px(36)) : pills.width + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
-    implicitHeight: vertical ? (visible ? pills.height + 8 + addButton.implicitHeight + 4 : 0) : Appearance.px(32)
+    implicitWidth: visible ? (vertical ? Math.max(addButton.implicitWidth, Appearance.px(42)) : pills.width + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
+    implicitHeight: vertical ? (visible ? pills.height + 8 + addButton.implicitHeight + 4 : 0) : Appearance.px(40)
     Accessible.name: qsTr("Bureaux virtuels")
 
     // Caelestia-style grouped workspace capsule instead of isolated dots on the bar.
@@ -44,8 +44,8 @@ Item {
         anchors.rightMargin: Appearance.px(2)
         anchors.bottomMargin: Appearance.px(2)
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
-        implicitWidth: Appearance.px(30)
-        implicitHeight: Appearance.px(30)
+        implicitWidth: Appearance.px(36)
+        implicitHeight: Appearance.px(36)
         icon: "add"
         type: IconButton.Text
         Accessible.name: qsTr("Nouveau bureau")
@@ -74,7 +74,7 @@ Item {
                 id: cell
                 required property int index
                 readonly property bool active: index === root.current
-                width: root.vertical ? Appearance.px(36) : pill.width + Appearance.px(12)
+                width: root.vertical ? Appearance.px(42) : pill.width + Appearance.px(12)
                 height: root.vertical ? pill.height + Appearance.px(10) : root.implicitHeight
                 Rectangle {
                     id: pill
