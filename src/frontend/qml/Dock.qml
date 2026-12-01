@@ -305,9 +305,8 @@ Window {
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
-            visible: dock.edge === "left"
             strokeWidth: 0
-            fillColor: Colours.surfaceColor
+            fillColor: dock.edge === "left" ? Colours.surfaceColor : "transparent"
             startX: 0; startY: 0
             PathLine { x: dock.width - dock.sz(22); y: 0 }
             PathArc { x: dock.width; y: dock.sz(22); radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
@@ -317,9 +316,8 @@ Window {
             PathLine { x: 0; y: 0 }
         }
         ShapePath {
-            visible: dock.edge === "right"
             strokeWidth: 0
-            fillColor: Colours.surfaceColor
+            fillColor: dock.edge === "right" ? Colours.surfaceColor : "transparent"
             startX: dock.sz(22); startY: 0
             PathLine { x: dock.width; y: 0 }
             PathLine { x: dock.width; y: dock.height }
@@ -329,9 +327,8 @@ Window {
             PathArc { x: dock.sz(22); y: 0; radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
         }
         ShapePath {
-            visible: dock.edge === "bottom"
             strokeWidth: 0
-            fillColor: Colours.surfaceColor
+            fillColor: dock.edge === "bottom" ? Colours.surfaceColor : "transparent"
             startX: dock.sz(22); startY: 0
             PathLine { x: dock.width - dock.sz(22); y: 0 }
             PathArc { x: dock.width; y: dock.sz(22); radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
@@ -341,9 +338,8 @@ Window {
             PathArc { x: dock.sz(22); y: 0; radiusX: dock.sz(22); radiusY: dock.sz(22); direction: PathArc.Clockwise }
         }
         ShapePath {
-            visible: dock.edge === "top"
             strokeWidth: 0
-            fillColor: Colours.surfaceColor
+            fillColor: dock.edge === "top" ? Colours.surfaceColor : "transparent"
             startX: 0; startY: 0
             PathLine { x: dock.width; y: 0 }
             PathLine { x: dock.width; y: dock.height - dock.sz(22) }
