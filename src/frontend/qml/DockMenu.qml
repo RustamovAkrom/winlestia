@@ -14,9 +14,11 @@ Window {
     transientParent: null
     flags: Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.NoDropShadowWindowHint
     color: "transparent"
-    width: kind === "desktop" ? 300 : kind === "running" ? 440 : 390
-    height: Math.min(maxWindowHeight, body.implicitHeight + 28)
-    readonly property int maxWindowHeight: Math.min(620, Bridge.screenHeight - 120)
+    readonly property int preferredWidth: kind === "desktop" ? Appearance.px(320) : kind === "running" ? Appearance.px(480) : Appearance.px(420)
+    readonly property int maxWindowWidth: Math.max(Appearance.px(280), Bridge.screenWidth - Appearance.px(32))
+    width: Math.min(preferredWidth, maxWindowWidth)
+    height: Math.min(maxWindowHeight, body.implicitHeight + Appearance.px(32))
+    readonly property int maxWindowHeight: Math.max(Appearance.px(260), Bridge.screenHeight - Appearance.px(40))
     readonly property color panelColor: Qt.alpha(Colours.surfaceBase, .96)
     property string kind: "app"
     property var entry: ({})
@@ -50,8 +52,8 @@ Window {
         requestActivate();
     }
     function position() {
-        x = Math.max(Bridge.screenX + 8, Math.min(anchorX - width / 2, Bridge.screenX + Bridge.screenWidth - width - 8));
-        y = Math.max(Bridge.screenY + 8, anchorY - height - 8);
+        x = Math.max(Bridge.screenX + Appearance.px(8), Math.min(anchorX - width / 2, Bridge.screenX + Bridge.screenWidth - width - Appearance.px(8)));
+        y = Math.max(Bridge.screenY + Appearance.px(8), Math.min(anchorY - height - Appearance.px(8), Bridge.screenY + Bridge.screenHeight - height - Appearance.px(8)));
     }
     // Le panneau du haut qui s'ouvre (tableau de bord, onglets) ferme le menu au lieu de s'y superposer.
     Connections {
@@ -560,13 +562,13 @@ Window {
         border.color: Colours.palette.m3outlineVariant
         C.ScrollView {
             anchors.fill: parent
-            anchors.margins: Appearance.px(14)
+            anchors.margins: Appearance.px(16)
             clip: true
             contentWidth: availableWidth
             C.ScrollBar.vertical.policy: menu.kind === "running" ? C.ScrollBar.AlwaysOff : C.ScrollBar.AsNeeded
             Column {
                 id: body
-                width: menu.width - 28
+                width: menu.width - Appearance.px(32)
                 spacing: Appearance.px(3)
                 StyledText {
                     width: parent.width - 12
