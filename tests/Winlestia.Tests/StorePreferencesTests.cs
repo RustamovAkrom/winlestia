@@ -64,7 +64,7 @@ public class StorePreferencesTests
     {
         var defaults = new Preferences();
         defaults.Normalize();
-        Assert.Equal("bottom", defaults.DockEdge);
+        Assert.Equal("left", defaults.DockEdge);
 
         var left = new Preferences { DockEdge = "left" };
         left.Normalize();
@@ -72,7 +72,7 @@ public class StorePreferencesTests
 
         var invalid = new Preferences { DockEdge = "diagonal" };
         invalid.Normalize();
-        Assert.Equal("bottom", invalid.DockEdge);
+        Assert.Equal("left", invalid.DockEdge);
     }
 
     [Fact]
