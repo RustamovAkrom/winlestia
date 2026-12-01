@@ -365,11 +365,19 @@ Window {
                 id: dockRow
                 columns: dock.vertical ? 1 : 0
                 rows: dock.vertical ? 0 : 1
-                anchors.fill: parent
+                // Side rails fill the screen edge; the bottom/top bar keeps its content group centered.
+                anchors.top: dock.vertical ? parent.top : undefined
+                anchors.bottom: dock.vertical ? parent.bottom : undefined
+                anchors.left: dock.vertical ? parent.left : undefined
+                anchors.right: dock.vertical ? parent.right : undefined
+                anchors.horizontalCenter: dock.vertical ? undefined : parent.horizontalCenter
+                anchors.verticalCenter: dock.vertical ? undefined : parent.verticalCenter
+                width: dock.vertical ? parent.width : Math.min(implicitWidth, parent.width - 2 * sideMargins)
+                height: dock.vertical ? implicitHeight : parent.height
                 anchors.topMargin: dock.vertical ? Appearance.px(2) : dock.pinned ? 0 : Appearance.padding.smaller
                 anchors.bottomMargin: dock.vertical ? Appearance.px(2) : dock.pinned ? 0 : Appearance.padding.smaller
-                anchors.leftMargin: dock.vertical ? Appearance.padding.smaller : Bridge.frameEnabled && !Bridge.screenFullscreen ? 34 : Appearance.spacing.large
-                anchors.rightMargin: dock.vertical ? Appearance.padding.smaller : Bridge.frameEnabled && !Bridge.screenFullscreen ? 34 : Appearance.spacing.large
+                anchors.leftMargin: dock.vertical ? Appearance.padding.smaller : 0
+                anchors.rightMargin: dock.vertical ? Appearance.padding.smaller : 0
                 rowSpacing: Appearance.padding.small
                 columnSpacing: Appearance.padding.small
                 Item {
@@ -446,16 +454,17 @@ Window {
                 }
                 Flickable {
                     objectName: "dockAppsViewport"
-                    Layout.fillWidth: !dock.vertical
+                    Layout.fillWidth: false
                     Layout.fillHeight: dock.vertical
-                    Layout.minimumWidth: dock.vertical ? dock.sz(48) : dock.sz(96)
+                    Layout.minimumWidth: dock.sz(48)
                     Layout.preferredWidth: dock.vertical ? dock.sz(48) : Math.max(dock.sz(96), Math.min(appsRow.width, dock.sz(360)))
                     Layout.maximumWidth: dock.vertical ? dock.sz(48) : dock.sz(360)
                     implicitWidth: dock.vertical ? dock.sz(48) : Math.max(dock.sz(96), Math.min(appsRow.width, dock.sz(360)))
                     implicitHeight: dock.vertical ? appsRow.height : dock.sz(48)
                     Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
+                    Layout.alignment: dock.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
                     flickableDirection: dock.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
-                    leftMargin: !dock.vertical && dock.pinned ? Math.max(0, (width - appsRow.width) / 2) : 0
+                    leftMargin: 0
                     topMargin: dock.vertical && dock.pinned ? Math.max(0, (height - appsRow.height) / 2) : 0
                     contentWidth: dock.vertical ? width : appsRow.width
                     contentHeight: dock.vertical ? appsRow.height : height
