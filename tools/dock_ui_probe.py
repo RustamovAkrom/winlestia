@@ -55,6 +55,8 @@ def wrapped(engine, url):
         def nextcheck():
             dock = b.dock
             report['dockCentered'] = abs(dock.x() - (b.screenX + (b.screenWidth - dock.width()) / 2)) <= 1
+            content_group = dock.findChild(QObject, 'dockRow')
+            report['bottomContentCentered'] = content_group is not None and abs((content_group.x() + content_group.width() / 2) - dock.width() / 2) <= 2
             report['bottomDockIsContentSized'] = dock.width() < b.screenWidth - 100
             viewport = dock.findChild(QObject, 'dockAppsViewport')
             report['appViewportBounded'] = viewport is not None and viewport.width() <= 500
