@@ -19,10 +19,11 @@ def build(folder: Path, target: Path | None = None) -> Path:
     if target is None:
         target = folder.parent / f"{manifest['id']}-{manifest['version']}.zip"
     files = sorted(p for p in folder.rglob('*') if p.is_file() and p.name != '.gitkeep')
-    with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    # ZIP_STORED keeps bytes reproducible across Python/zlib versions.
+    with zipfile.ZipFile(target, 'w', zipfile.ZIP_STORED) as z:
         for path in files:
             info = zipfile.ZipInfo(path.relative_to(folder).as_posix(), FIXED_DATE)
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             info.external_attr = 0o644 << 16
             z.writestr(info, path.read_bytes())
     return target

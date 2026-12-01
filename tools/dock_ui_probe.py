@@ -8,8 +8,8 @@ front = Path(os.environ.get('WINLESTIA_FRONTEND', root / 'src/frontend'))
 sys.path.insert(0, str(front))
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 import frontend as f
-from PySide6.QtCore import QTimer, QObject, QPointF, Qt
-from PySide6.QtTest import QTest
+from PySide6.QtCore import QCoreApplication, QEvent, QTimer, QObject, QPointF, Qt
+from PySide6.QtGui import QMouseEvent
 
 report = {}
 load = f.QQmlApplicationEngine.load
@@ -72,9 +72,22 @@ def wrapped(engine, url):
                 finish()
                 return
             start = item.mapToScene(QPointF(20, 20)).toPoint()
-            QTest.mousePress(dock, Qt.LeftButton, Qt.NoModifier, start)
-            QTest.mouseMove(dock, start + QPointF(48, 0).toPoint(), 40)
-            QTest.mouseRelease(dock, Qt.LeftButton, Qt.NoModifier, start + QPointF(48, 0).toPoint())
+            target = start + QPointF(48, 0).toPoint()
+
+            def mouse_event(event_type, position, button, buttons):
+                local = QPointF(position)
+                global_pos = QPointF(dock.mapToGlobal(position))
+                event = QMouseEvent(
+                    event_type, local, local, global_pos, button, buttons, Qt.NoModifier
+                )
+                QCoreApplication.sendEvent(dock, event)
+                QCoreApplication.processEvents()
+
+            # QTest.mouseMove() does not preserve a held button on this runner.
+            # Send the pressed-button state so MouseArea.onPositionChanged can start the drag.
+            mouse_event(QEvent.Type.MouseButtonPress, start, Qt.LeftButton, Qt.LeftButton)
+            mouse_event(QEvent.Type.MouseMove, target, Qt.NoButton, Qt.LeftButton)
+            mouse_event(QEvent.Type.MouseButtonRelease, target, Qt.LeftButton, Qt.NoButton)
             report['dragEnqueuesReorder'] = any(
                 v.get('command') == 'dockApp' and v['args'].get('action') == 'reorder'
                 for v in list(b.client.commands.queue)
