@@ -935,6 +935,9 @@
     "dockEdge": {
       "value": "string"
     },
+    "dockVisibilityMode": {
+      "value": "string"
+    },
     "dockAutoHide": {
       "enabled": "boolean"
     },
