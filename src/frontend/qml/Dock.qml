@@ -366,19 +366,15 @@ Window {
                 objectName: "dockRow"
                 columns: dock.vertical ? 1 : 0
                 rows: dock.vertical ? 0 : 1
-                // Side rails fill the screen edge; the bottom/top bar keeps its content group centered.
-                anchors.top: dock.vertical ? parent.top : undefined
-                anchors.bottom: dock.vertical ? parent.bottom : undefined
-                anchors.left: dock.vertical ? parent.left : undefined
-                anchors.right: dock.vertical ? parent.right : undefined
-                anchors.horizontalCenter: dock.vertical ? undefined : parent.horizontalCenter
-                anchors.verticalCenter: dock.vertical ? undefined : parent.verticalCenter
-                width: dock.vertical ? parent.width : Math.min(implicitWidth, parent.width - 2 * sideMargins)
-                height: dock.vertical ? implicitHeight : parent.height
-                anchors.topMargin: dock.vertical ? Appearance.px(2) : dock.pinned ? 0 : Appearance.padding.smaller
-                anchors.bottomMargin: dock.vertical ? Appearance.px(2) : dock.pinned ? 0 : Appearance.padding.smaller
-                anchors.leftMargin: dock.vertical ? Appearance.padding.smaller : 0
-                anchors.rightMargin: dock.vertical ? Appearance.padding.smaller : 0
+                // Explicit geometry avoids mixing opposing anchors with center anchors in GridLayout.
+                x: dock.vertical ? Appearance.padding.smaller : (parent.width - width) / 2
+                y: dock.vertical ? Appearance.px(2) : (parent.height - height) / 2
+                width: dock.vertical
+                    ? Math.max(0, parent.width - 2 * Appearance.padding.smaller)
+                    : Math.min(implicitWidth, parent.width - 2 * sideMargins)
+                height: dock.vertical
+                    ? Math.max(0, parent.height - 2 * Appearance.px(2))
+                    : Math.max(0, parent.height - (dock.pinned ? 0 : 2 * Appearance.padding.smaller))
                 rowSpacing: Appearance.padding.small
                 columnSpacing: Appearance.padding.small
                 Item {
@@ -782,13 +778,15 @@ Window {
                         spacing: Appearance.px(2)
                         StyledText {
                             id: clockText
-                            anchors.horizontalCenter: parent.horizontalCenter
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
                             text: Time.format("hh:mm")
                             font.pointSize: Appearance.font.size.normal
                             color: Colours.palette.m3tertiary
                         }
                         StyledText {
-                            anchors.horizontalCenter: parent.horizontalCenter
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
                             text: Time.format("dd MMM")
                             font.pointSize: Appearance.font.size.small
                             color: Colours.palette.m3onSurfaceVariant
