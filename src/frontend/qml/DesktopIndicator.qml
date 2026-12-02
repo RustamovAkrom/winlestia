@@ -22,8 +22,12 @@ Item {
     // This prevents the dock window from resizing/reflowing on every workspace switch.
     readonly property real horizontalCellWidth: Appearance.px(30)
     readonly property real verticalCellHeight: Appearance.px(30)
-    implicitWidth: visible ? (vertical ? Appearance.px(42) : count * horizontalCellWidth + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
-    implicitHeight: visible ? (vertical ? count * verticalCellHeight + Appearance.px(8) + addButton.implicitHeight + Appearance.px(4) : Appearance.px(40)) : 0
+    implicitWidth: visible ? (vertical
+        ? Appearance.px(42)
+        : count * horizontalCellWidth + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
+    implicitHeight: visible ? (vertical
+        ? count * verticalCellHeight + Appearance.px(8) + addButton.implicitHeight + Appearance.px(4)
+        : Appearance.px(40)) : 0 : 0
     Accessible.name: qsTr("Bureaux virtuels")
 
     // Caelestia-style grouped workspace capsule instead of isolated dots on the bar.
