@@ -784,7 +784,7 @@ Window {
                             id: clockText
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: Time.format("hh:mm")
-                            font.pointSize: Appearance.font.size.medium
+                            font.pointSize: Appearance.font.size.normal
                             color: Colours.palette.m3tertiary
                         }
                         StyledText {
