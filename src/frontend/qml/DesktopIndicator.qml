@@ -18,8 +18,16 @@ Item {
     // Clic droit sur un point : Dock.qml ouvre le menu partagé du dock (kind « desktop ») ancré sur ce point. Absent avec un seul bureau.
     signal menuRequested(Item anchor, var data)
     visible: (Bridge.settings.desktopIndicator ?? true) && count > 0
-    implicitWidth: visible ? (vertical ? Math.max(addButton.implicitWidth, Appearance.px(42)) : pills.width + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
-    implicitHeight: vertical ? (visible ? pills.height + Appearance.px(8) + addButton.implicitHeight + Appearance.px(4) : 0) : Appearance.px(40)
+    // Keep the indicator's layout footprint independent from the animated active-pill width.
+    // This prevents the dock window from resizing/reflowing on every workspace switch.
+    readonly property real horizontalCellWidth: Appearance.px(30)
+    readonly property real verticalCellHeight: Appearance.px(30)
+    implicitWidth: visible ? (vertical
+        ? Appearance.px(42)
+        : count * horizontalCellWidth + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
+    implicitHeight: visible ? (vertical
+        ? count * verticalCellHeight + Appearance.px(8) + addButton.implicitHeight + Appearance.px(4)
+        : Appearance.px(40)) : 0
     Accessible.name: qsTr("Bureaux virtuels")
 
     // Caelestia-style grouped workspace capsule instead of isolated dots on the bar.
@@ -62,7 +70,7 @@ Item {
     Grid {
         id: pills
         columns: root.vertical ? 1 : Math.max(1, root.count)
-        rows: root.vertical ? Math.max(1, root.count) : 1
+        rows: 0
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
         anchors.left: root.vertical ? undefined : parent.left
         anchors.horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
@@ -74,8 +82,8 @@ Item {
                 id: cell
                 required property int index
                 readonly property bool active: index === root.current
-                width: root.vertical ? Appearance.px(42) : pill.width + Appearance.px(12)
-                height: root.vertical ? pill.height + Appearance.px(12) : root.implicitHeight
+                width: root.vertical ? Appearance.px(42) : root.horizontalCellWidth
+                height: root.vertical ? root.verticalCellHeight : root.implicitHeight
                 Rectangle {
                     id: pill
                     anchors.centerIn: parent

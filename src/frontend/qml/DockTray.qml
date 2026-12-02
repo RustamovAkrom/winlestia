@@ -19,7 +19,11 @@ Item {
     readonly property var all: (Bridge.settings?.standardTray ?? false) ? Array.from(Bridge.trayIcons ?? []) : []
     readonly property var primary: all.filter(i => !i.hidden).slice(0, maxVisible)
     readonly property var overflow: all.filter(i => i.hidden || root.primary.indexOf(i) < 0)
-    readonly property real wanted: primary.length * cell + (overflow.length > 0 ? chevronWidth : 0)
+    // Reserve every inter-item gap in the layout width; otherwise the final tray icon or overflow
+    // button is clipped when several notification icons are visible.
+    readonly property int itemGap: Appearance.px(4)
+    readonly property real primaryLength: primary.length > 0 ? primary.length * cell + (primary.length - 1) * itemGap : 0
+    readonly property real wanted: primaryLength + (overflow.length > 0 ? chevronWidth + (primary.length > 0 ? itemGap : 0) : 0)
     property real w: wanted
     Behavior on w {
         enabled: !Appearance.reducedEffects
@@ -88,10 +92,10 @@ Item {
         anchors.top: root.vertical ? parent.top : undefined
         anchors.horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
-        width: root.vertical ? root.cell : root.primary.length * root.cell
-        height: root.vertical ? root.primary.length * root.cell : root.cell
+        width: root.vertical ? root.cell : root.primaryLength
+        height: root.vertical ? root.primaryLength : root.cell
         orientation: root.vertical ? ListView.Vertical : ListView.Horizontal
-        spacing: Appearance.px(4)
+        spacing: root.itemGap
         interactive: false
         model: trayModel
         add: Transition {
