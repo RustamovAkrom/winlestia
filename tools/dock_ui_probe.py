@@ -27,7 +27,7 @@ def wrapped(engine, url):
                         'screenFrame': True,
                         'frameThickness': 16,
                         'topActivationMargin': 50,
-                        'dockWidth': 900,
+                        'dockWidth': 0,
                     },
                     'taskbarEnabled': True,
                     'taskbarApps': [
