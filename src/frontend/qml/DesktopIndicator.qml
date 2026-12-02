@@ -27,7 +27,7 @@ Item {
         : count * horizontalCellWidth + Appearance.px(8) + addButton.implicitWidth + Appearance.px(4)) : 0
     implicitHeight: visible ? (vertical
         ? count * verticalCellHeight + Appearance.px(8) + addButton.implicitHeight + Appearance.px(4)
-        : Appearance.px(40)) : 0 : 0
+        : Appearance.px(40)) : 0
     Accessible.name: qsTr("Bureaux virtuels")
 
     // Caelestia-style grouped workspace capsule instead of isolated dots on the bar.
@@ -70,7 +70,7 @@ Item {
     Grid {
         id: pills
         columns: root.vertical ? 1 : Math.max(1, root.count)
-        rows: root.vertical ? Math.max(1, root.count) : 1
+        rows: 0
         anchors.verticalCenter: root.vertical ? undefined : parent.verticalCenter
         anchors.left: root.vertical ? undefined : parent.left
         anchors.horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
